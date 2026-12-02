@@ -75,9 +75,10 @@ const $=id=>document.getElementById(id);
 function toast(message){$('toast').textContent=message;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1900)}
 let favourites=new Set([0]);
 function renderFavourites(){
- const list=$('exerciseList'), ids=[...favourites];
- if(!ids.length){list.innerHTML='<p class="empty-favourites">No favourites yet. Tap the heart on an exercise to save it here.</p>';return;}
- list.innerHTML=ids.map(i=>{const e=exercises[i];return '<button class="exercise '+(i===current?'selected':'')+'" data-index="'+i+'"><img class="thumb" src="'+e.img+'" alt=""><span class="exercise-copy"><b>'+e.title+'</b><small>◷ &nbsp; '+e.total+' &nbsp; ⚡ &nbsp; '+e.type+'</small></span><span class="state">♥</span></button>'}).join('');
+ const list=$('exerciseList'), query=$('search').value.trim().toLowerCase();
+ const ids=query?exercises.map((e,i)=>i).filter(i=>exercises[i].title.toLowerCase().includes(query)):[...favourites];
+ if(!ids.length){list.innerHTML='<p class="empty-favourites">'+(query?'No matching exercises.':'No favourites yet. Search for an exercise, then tap its heart to save it here.')+'</p>';return;}
+ list.innerHTML=ids.map(i=>{const e=exercises[i],saved=favourites.has(i);return '<button class="exercise '+(i===current?'selected':'')+'" data-index="'+i+'"><img class="thumb" src="'+e.img+'" alt=""><span class="exercise-copy"><b>'+e.title+'</b><small>◷ &nbsp; '+e.total+' &nbsp; ⚡ &nbsp; '+e.type+'</small></span><span class="state '+(saved?'':'pending')+'">'+(saved?'♥':'+')+'</span></button>'}).join('');
  list.querySelectorAll('.exercise').forEach(b=>b.addEventListener('click',()=>selectExercise(Number(b.dataset.index))));
 }
 function syncHeart(){const saved=favourites.has(current);$('heart').classList.toggle('off',!saved);$('heart').setAttribute('aria-label',saved?'Remove from favourites':'Add to favourites');}
@@ -88,7 +89,7 @@ $('heart').addEventListener('click',()=>{if(favourites.has(current)){favourites.
 $('play').addEventListener('click',()=>{playing=!playing;$('play').innerHTML=playing?'<i data-lucide="pause"></i>':'<i data-lucide="play"></i>';lucide.createIcons();$('play').setAttribute('aria-label',playing?'Pause workout':'Resume workout');toast(playing?'Workout resumed':'Workout paused')});
 $('invite').addEventListener('click',()=>toast('Invite link copied (demo)'));
 document.querySelectorAll('[data-toast]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.toast)));
-$('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();let count=0;document.querySelectorAll('#exerciseList .exercise').forEach(b=>{const i=Number(b.dataset.index);const show=exercises[i].title.toLowerCase().includes(q);b.style.display=show?'grid':'none';if(show)count++});if(!count)toast('No exercises found')});
+$('search').addEventListener('input',()=>renderFavourites());
 timer=setInterval(()=>{if(!playing)return;if(seconds>0){seconds--;$('remaining').textContent=seconds+' sec'}else{playing=false;$('play').innerHTML='<i data-lucide="play"></i>';lucide.createIcons();toast('Exercise complete')}} ,1000);
 </script>
 </body></html>
