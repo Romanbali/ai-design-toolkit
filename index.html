@@ -4,9 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#dfe1ef">
 <title>FitFlow — Daily Workout</title>
-<script src="https://cdn.tailwindcss.com">
-Promise.all(["assets/club-photo-part1.b64","assets/club-photo-part2.b64","assets/club-photo-part3.b64"].map(path=>fetch(path).then(r=>{if(!r.ok)throw new Error("Image part failed");return r.text()}))).then(parts=>{const uploadedPhoto="data:image/jpeg;base64,"+parts.join("");$("heroPhoto").src=uploadedPhoto;exercises[0].img=uploadedPhoto;const thumb=document.querySelector('.exercise[data-index="0"] .thumb');if(thumb)thumb.src=uploadedPhoto;}).catch(()=>toast("Photo could not be loaded"));
-</script>
+<script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 <style>
 :root{--outside:#dfe1ef;--canvas:#f8f9fc;--ink:#20222b;--muted:#9296a4;--line:#edf0f5;--orange:#f16b3e;--lav:#f3e7fb;--blue:#d8edf2;--green:#e9f4e8;--pink:#f8e8f0}
@@ -37,7 +35,7 @@ Promise.all(["assets/club-photo-part1.b64","assets/club-photo-part2.b64","assets
 <div class="layout">
 <section class="left">
 <div class="exercise-hero">
-<img class="hero-photo" id="heroPhoto" src="assets/club-photo-preview.jpg" alt="Uploaded club photo">
+<img class="hero-photo" id="heroPhoto" src="https://raw.githubusercontent.com/Romanbali/ai-design-toolkit/main/assets/images%20(1).jpeg" alt="Exercise demonstration">
 <div class="hero-shade"></div>
 <div class="hero-heading"><h1 id="heroTitle">Exercise 1/5</h1><p id="heroSubtitle">Abdominal muscles</p></div>
 <button class="heart" id="heart" aria-label="Add to favourites"><i data-lucide="heart" fill="currentColor"></i></button>
@@ -72,7 +70,7 @@ Promise.all(["assets/club-photo-part1.b64","assets/club-photo-part2.b64","assets
 <script>
 lucide.createIcons();
 const exercises=[
-{title:"Abdominal muscles",type:"Stretching",difficulty:"2",total:"45 sec",remaining:30,desc:"Begin in a kneeling position, hands on thighs and toes curled underneath the buttocks.",actions:"Move forward on the knees bringing the forearms to the floor, hands close together. Lift the legs and take a controlled breath.",img:"assets/club-photo-preview.jpg"},
+{title:"Abdominal muscles",type:"Stretching",difficulty:"2",total:"45 sec",remaining:30,desc:"Begin in a kneeling position, hands on thighs and toes curled underneath the buttocks.",actions:"Move forward on the knees bringing the forearms to the floor, hands close together. Lift the legs and take a controlled breath.",img:"https://raw.githubusercontent.com/Romanbali/ai-design-toolkit/main/assets/images%20(1).jpeg"},
 {title:"Jumping on ball",type:"Balance",difficulty:"3",total:"60 sec",remaining:60,desc:"Sit tall on the exercise ball with both feet planted firmly on the floor.",actions:"Engage your core and make small controlled bounces while keeping your balance.",img:"https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=1400&q=85"},
 {title:"With dumbbells",type:"Strength",difficulty:"3",total:"50 sec",remaining:50,desc:"Stand with your feet shoulder-width apart and hold a dumbbell in each hand.",actions:"Bend your elbows and lift the weights with control. Keep your back straight throughout the movement.",img:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1400&q=85"},
 {title:"Jumping",type:"Cardio",difficulty:"2",total:"40 sec",remaining:40,desc:"Stand upright with your feet together and arms relaxed by your sides.",actions:"Jump lightly, landing softly through the balls of your feet. Keep a steady rhythm.",img:"https://images.unsplash.com/photo-1546483875-ad9014c88eba?auto=format&fit=crop&w=1400&q=85"}
