@@ -81,7 +81,7 @@ function renderFavourites(){
  list.querySelectorAll('.exercise').forEach(b=>b.addEventListener('click',()=>selectExercise(Number(b.dataset.index))));
 }
 function syncHeart(){const saved=favourites.has(current);$('heart').classList.toggle('off',!saved);$('heart').setAttribute('aria-label',saved?'Remove from favourites':'Add to favourites');}
-function selectExercise(i){current=i;const e=exercises[i];$('heroTitle').textContent='Сильные люди';$('heroPhoto').src=e.img;$('type').textContent=e.type;$('difficulty').textContent=e.difficulty;$('total').textContent=e.total;seconds=e.remaining;$('remaining').textContent=seconds+' sec';$('descTitle').textContent='Start point:';$('descriptionText').textContent=e.desc;$('actionsText').textContent=e.actions;syncHeart();renderFavourites();}
+function selectExercise(i){current=i;const e=exercises[i];$('heroTitle').textContent='Сильные люди';$('heroPhoto').src=e.img;$('type').textContent=e.type;$('difficulty').textContent=e.difficulty;$('total').textContent=e.total;seconds=e.remaining;$('remaining').textContent=seconds+' sec';syncHeart();renderFavourites();}
 renderFavourites();
 document.querySelectorAll('.day').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.day').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectExercise(0);toast('Day '+b.dataset.day+' selected')}));
 $('heart').addEventListener('click',()=>{if(favourites.has(current)){favourites.delete(current);toast('Removed from favourites')}else{favourites.add(current);toast('Added to favourites')}syncHeart();renderFavourites()});
@@ -91,7 +91,7 @@ $('play').addEventListener('click',async()=>{if(music.paused){try{await music.pl
 music.addEventListener('play',updateMusicButton);
 music.addEventListener('pause',updateMusicButton);
 music.addEventListener('ended',()=>{updateMusicButton();toast('Музыка закончилась')});
-music.muted=music.volume===0;});
+
 music.addEventListener('loadedmetadata',()=>{const d=Math.floor(music.duration);if(Number.isFinite(d)){$('total').textContent=Math.floor(d/60)+' min '+String(d%60).padStart(2,'0')+' sec';$('remaining').textContent=Math.floor(d/60)+' min '+String(d%60).padStart(2,'0')+' sec';}});
 music.addEventListener('timeupdate',()=>{if(Number.isFinite(music.duration)){const left=Math.max(0,Math.ceil(music.duration-music.currentTime));$('remaining').textContent=Math.floor(left/60)+' min '+String(left%60).padStart(2,'0')+' sec';}});
 
