@@ -38,8 +38,8 @@
 <img class="hero-photo" id="heroPhoto" src="https://raw.githubusercontent.com/Romanbali/ai-design-toolkit/main/assets/images%20(1).jpeg" alt="Exercise demonstration">
 <div class="hero-shade"></div>
 <div class="hero-heading"><h1 id="heroTitle">Сильные люди</h1><p id="heroSubtitle"></p></div>
-<button class="heart" id="heart" aria-label="Add to favourites"><i data-lucide="heart" fill="currentColor"></i></button>
-<button class="play" id="play" aria-label="Play music"><i data-lucide="play"></i></button><audio id="siteMusic" preload="metadata" playsinline src="https://raw.githubusercontent.com/Romanbali/ai-design-toolkit/main/assets/audio/%D0%A1%D0%B8%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%BB%D1%8E%D0%B4%D0%B8.mp3"></audio>
+<button class="heart" id="heart" aria-label="Add to favourites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" fill="currentColor"/></svg></button>
+<button class="play" id="play" aria-label="Play music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L19 12 7 4.8Z" fill="currentColor"/></svg></button><audio id="siteMusic" preload="metadata" playsinline src="https://raw.githubusercontent.com/Romanbali/ai-design-toolkit/main/assets/audio/%D0%A1%D0%B8%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%BB%D1%8E%D0%B4%D0%B8.mp3"></audio>
 </div>
 <div class="exercise-meta">
 
@@ -62,7 +62,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-lucide.createIcons();
+if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
 const exercises=[
 {title:"Сильные люди",type:"Stretching",difficulty:"2",total:"45 sec",remaining:30,desc:"Begin in a kneeling position, hands on thighs and toes curled underneath the buttocks.",actions:"Move forward on the knees bringing the forearms to the floor, hands close together. Lift the legs and take a controlled breath.",img:"https://raw.githubusercontent.com/Romanbali/ai-design-toolkit/main/assets/images%20(1).jpeg"},
 {title:"Jumping on ball",type:"Balance",difficulty:"3",total:"60 sec",remaining:60,desc:"Sit tall on the exercise ball with both feet planted firmly on the floor.",actions:"Engage your core and make small controlled bounces while keeping your balance.",img:"https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=1400&q=85"},
@@ -86,7 +86,7 @@ renderFavourites();
 document.querySelectorAll('.day').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.day').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectExercise(0);toast('Day '+b.dataset.day+' selected')}));
 $('heart').addEventListener('click',()=>{if(favourites.has(current)){favourites.delete(current);toast('Removed from favourites')}else{favourites.add(current);toast('Added to favourites')}syncHeart();renderFavourites()});
 const music=$('siteMusic');
-function updateMusicButton(){playing=!music.paused;$('play').innerHTML=playing?'<i data-lucide="pause"></i>':'<i data-lucide="play"></i>';lucide.createIcons();$('play').setAttribute('aria-label',playing?'Pause music':'Play music');}
+function updateMusicButton(){playing=!music.paused;$('play').innerHTML=playing?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L19 12 7 4.8Z" fill="currentColor"/></svg>';$('play').setAttribute('aria-label',playing?'Pause music':'Play music');}
 $('play').addEventListener('click',async()=>{if(music.paused){try{await music.play();}catch(error){toast('Не удалось воспроизвести файл. Проверь формат MP3.');}}else{music.pause();}});
 music.addEventListener('play',updateMusicButton);
 music.addEventListener('pause',updateMusicButton);
