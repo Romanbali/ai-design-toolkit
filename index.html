@@ -84,7 +84,7 @@ function renderFavourites(){
  list.querySelectorAll('.exercise').forEach(b=>b.addEventListener('click',()=>selectExercise(Number(b.dataset.index))));
 }
 function syncHeart(){const saved=favourites.has(current);$('heart').classList.toggle('off',!saved);$('heart').setAttribute('aria-label',saved?'Remove from favourites':'Add to favourites');}
-function selectExercise(i){current=i;const e=exercises[i];$('heroTitle').textContent='Сильные люди';$('heroPhoto').src=e.img;$('difficulty').textContent=e.difficulty;$('total').textContent=e.total;seconds=e.remaining;$('remaining').textContent=seconds+' sec';syncHeart();renderFavourites();}
+function selectExercise(i){current=i;const e=exercises[i];$('heroTitle').textContent='Сильные люди';$('heroPhoto').src=e.img;syncHeart();renderFavourites();}
 renderFavourites();
 document.querySelectorAll('.day').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.day').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectExercise(0);toast('Day '+b.dataset.day+' selected')}));
 $('heart').addEventListener('click',()=>{if(favourites.has(current)){favourites.delete(current);toast('Removed from favourites')}else{favourites.add(current);toast('Added to favourites')}syncHeart();renderFavourites()});
