@@ -2,86 +2,77 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#e5e6f1">
-<title>Лига Сильных Людей — навигация клуба</title>
+<meta name="theme-color" content="#f3f4f8">
+<title>Лига — закрытый клуб</title>
 <style>
-:root{--outside:#e5e6f1;--surface:#fff;--ink:#222431;--muted:#858897;--line:#eef0f4;--lav:#f2e7fb;--blue:#d9edf2;--green:#e5f2e8;--yellow:#fbf0c9;--pink:#f9e5ef;--orange:#ef7448;--purple:#9b7bd0;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--outside);color:var(--ink);font:14px/1.45 var(--sans);padding:34px 22px}
-button,input{font:inherit}a{color:inherit;text-decoration:none}
-.app{max-width:1240px;min-height:800px;margin:auto;background:#f8f9fc;border-radius:28px;box-shadow:0 18px 60px #55577913;overflow:hidden;display:grid;grid-template-columns:76px minmax(0,1fr)}
-.rail{border-right:1px solid #eff0f5;display:flex;align-items:center;flex-direction:column;padding:27px 0 22px;gap:16px;background:#fff}
-.logo{width:38px;height:38px;border-radius:12px;background:#252735;color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px;margin-bottom:30px}
-.rail a{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#9699a7;font-size:17px}.rail a.active{background:var(--orange);color:#fff}.rail .bottom{margin-top:auto}
-.workspace{min-width:0}
-.top{height:82px;display:flex;align-items:center;gap:30px;padding:0 34px;border-bottom:1px solid #eff0f5;background:#fff}
-.tabs{display:flex;gap:30px;align-items:center;flex:1;white-space:nowrap;overflow:auto}.tabs a{font-size:13px;color:#a1a4b0}.tabs a.active{color:#292b38;font-weight:700}.tabs a.active:before{content:"•";color:var(--orange);font-size:18px;margin-right:9px}
-.search{width:245px;position:relative;flex:none}.search input{width:100%;border:0;border-radius:12px;background:#f4f5f8;padding:12px 14px 12px 37px;outline:none;font-size:12px}.search span{position:absolute;left:13px;top:9px;color:#9296a4;font-size:17px}
-.content{padding:28px 34px 34px}.welcome{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px;gap:20px}.eyebrow{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#9993ad}.welcome h1{font-size:27px;letter-spacing:-.8px;margin:7px 0 4px}.welcome p{font-size:12px;color:var(--muted);margin:0}.welcome .date{font-size:11px;color:#9a9dab}
-.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.85fr);gap:22px}
-.left{min-width:0}.feature{position:relative;background:var(--blue);border-radius:22px;min-height:300px;padding:29px 30px;overflow:hidden;display:flex;align-items:center}
-.feature:after{content:"ЛИГА";position:absolute;right:-8px;bottom:-26px;font-size:95px;font-weight:900;letter-spacing:-9px;color:#ffffff40}
-.feature-copy{position:relative;z-index:1;max-width:380px}.feature .eyebrow{color:#5d8490}.feature h2{font-size:26px;line-height:1.2;letter-spacing:-.8px;margin:10px 0}.feature p{font-size:12px;line-height:1.7;color:#5c7580;max-width:340px}.primary{border:0;border-radius:10px;background:#252735;color:#fff;padding:12px 17px;font-size:11px;font-weight:700;margin-top:10px;cursor:pointer}.feature-mark{position:absolute;right:8%;top:23%;width:112px;height:112px;border:1px solid #ffffffa6;border-radius:50%;display:grid;place-items:center;text-align:center;color:#668d99;font-size:11px;font-weight:800;line-height:1.5;transform:rotate(9deg)}
-.info-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 19px}.info{background:#fff;border:1px solid #eff0f4;border-radius:14px;padding:13px 14px;min-height:76px}.info .symbol{width:25px;height:25px;border-radius:8px;display:grid;place-items:center;font-size:12px;margin-bottom:8px}.info b{font-size:11px;display:block}.info small{font-size:9px;color:var(--muted)}
-.description{background:#fff;border:1px solid #eff0f4;border-radius:18px;padding:20px 22px}.description h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px}.step{display:flex;gap:12px;align-items:start;padding:9px 0}.step-num{width:24px;height:24px;flex:none;border-radius:50%;background:#252735;color:#fff;display:grid;place-items:center;font-size:10px;font-weight:700}.step b{font-size:11px}.step p{font-size:10px;color:var(--muted);margin:3px 0 0}
-.right{display:flex;flex-direction:column;gap:15px}.panel{background:#fff;border:1px solid #eff0f4;border-radius:18px;padding:19px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.panel-head h3{font-size:11px;letter-spacing:.09em;text-transform:uppercase;margin:0}.panel-head span{font-size:9px;color:#a2a5b0}
-.menu-list{display:grid;gap:7px}.menu-item{display:flex;align-items:center;gap:11px;padding:9px;border-radius:12px;background:#fafbfc;transition:.15s}.menu-item:hover{background:#f0f1f8}.mini-icon{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:16px;flex:none}.menu-item b{font-size:10px;display:block;line-height:1.35}.menu-item small{font-size:9px;color:var(--muted);display:block;margin-top:3px}.go{margin-left:auto;color:#9a9daa;font-size:16px}
-.club-card{background:var(--lav);border:0}.club-card .club-title{font-size:16px;font-weight:800;margin:1px 0 4px}.club-card p{font-size:10px;color:#81728e;line-height:1.6;margin:0}.help-card{background:#fff7e8}.help-card p{font-size:10px;color:#8e806c;margin:7px 0 13px}.secondary{border:1px solid #e6d7bf;background:transparent;color:#5f5546;padding:9px 12px;border-radius:8px;font-size:10px;font-weight:700;cursor:pointer}
-.no-results{display:none;text-align:center;padding:20px;color:var(--muted);font-size:11px}
-@media(max-width:850px){body{padding:12px}.app{grid-template-columns:58px minmax(0,1fr);border-radius:20px}.top{padding:0 20px;gap:18px}.tabs{gap:18px}.search{width:190px}.content{padding:24px 20px}.grid{grid-template-columns:1fr}.right{display:grid;grid-template-columns:1fr 1fr}.menu-panel{grid-column:1/-1}.menu-list{grid-template-columns:1fr 1fr}.feature{min-height:250px}}
-@media(max-width:560px){body{padding:0;background:#f8f9fc}.app{display:block;border-radius:0;box-shadow:none}.rail{display:none}.top{height:auto;min-height:64px;padding:12px 16px;display:block}.tabs{gap:20px;padding-bottom:12px}.tabs a{font-size:11px}.search{width:100%}.content{padding:22px 15px 35px}.welcome{display:block}.welcome h1{font-size:23px}.welcome .date{display:none}.feature{min-height:250px;padding:22px}.feature h2{font-size:22px}.feature-mark{width:76px;height:76px;font-size:8px;right:5%;top:13%}.feature-copy{max-width:75%}.feature:after{font-size:70px}.info-row{grid-template-columns:1fr 1fr}.right{display:flex}.menu-list{grid-template-columns:1fr 1fr}.menu-item{gap:7px;padding:7px}.mini-icon{width:34px;height:34px}.menu-item b{font-size:9px}.menu-item small{font-size:8px}.description{padding:17px}}
+:root{--bg:#f1f2f7;--white:#fff;--ink:#202331;--muted:#85899a;--line:#eceef3;--purple:#eee8fa;--blue:#e2f0f3;--green:#e9f1e5;--pink:#f8e9ee;--accent:#df704b;--nav:#252735;--shadow:0 8px 30px #24283a08}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}
+.layout{max-width:1440px;min-height:100vh;margin:auto;display:grid;grid-template-columns:228px minmax(0,1fr);background:#f7f8fb}
+.sidebar{height:100vh;position:sticky;top:0;background:#fff;border-right:1px solid var(--line);padding:25px 15px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px 32px}.brand-icon{height:37px;width:37px;background:var(--nav);color:#fff;border-radius:12px;display:grid;place-items:center;font-size:18px;font-weight:800}.brand b{font-size:12px;letter-spacing:.02em}.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:.12em;margin-top:3px}
+.nav-label{font-size:9px;letter-spacing:.12em;color:#a1a4b0;font-weight:700;padding:12px 12px 8px;text-transform:uppercase}.nav{display:grid;gap:4px}.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:9px;background:transparent;color:#777c8d;text-align:left;font-size:12px;font-weight:600}.nav button:hover{background:#f6f6f9}.nav button.active{background:#f0edf8;color:#29283a}.nav .ico{width:19px;text-align:center;font-size:16px;color:#9699a7}.nav button.active .ico{color:#8166b6}
+.account{margin-top:auto;border-top:1px solid var(--line);padding:17px 8px 0;display:flex;gap:10px;align-items:center}.avatar{width:34px;height:34px;border-radius:50%;background:#e7e0f3;color:#655183;display:grid;place-items:center;font-weight:700}.account b{font-size:11px;display:block}.account small{font-size:10px;color:var(--muted)}
+main{min-width:0}.topbar{height:67px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.breadcrumbs{font-size:11px;color:var(--muted)}.breadcrumbs b{color:var(--ink)}.top-right{display:flex;align-items:center;gap:14px}.status{font-size:10px;color:#78836e;background:#edf3e9;border-radius:20px;padding:7px 11px}.menu-toggle{display:none;border:0;background:none;font-size:22px;color:var(--ink)}
+.content{max-width:1200px;margin:auto;padding:32px 34px 60px}.page{display:none}.page.active{display:block}.intro{margin-bottom:24px}.eyebrow{font-size:10px;color:#8d7bab;letter-spacing:.12em;font-weight:700;text-transform:uppercase}.intro h1{font-size:27px;letter-spacing:-.8px;margin:7px 0 5px}.intro p{font-size:12px;color:var(--muted);margin:0}
+.welcome{background:var(--blue);border-radius:17px;padding:25px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px;margin-bottom:22px}.welcome-copy{max-width:510px}.welcome h2{font-size:22px;line-height:1.25;letter-spacing:-.5px;margin:0 0 8px}.welcome p{font-size:12px;color:#627b82;line-height:1.7;margin:0}.welcome-art{height:92px;width:92px;border-radius:50%;border:1px solid #ffffffb5;display:grid;place-items:center;color:#6f9298;font-size:11px;text-align:center;font-weight:700;flex:none}
+.columns{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.8fr);gap:18px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px;box-shadow:var(--shadow)}.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.panel-title h3{font-size:13px;margin:0}.panel-title span{font-size:10px;color:var(--muted)}
+.empty-state{border:1px dashed #dfe1e9;border-radius:11px;padding:24px 17px;text-align:center;background:#fcfcfd}.empty-icon{width:39px;height:39px;border-radius:12px;background:#f1edf8;color:#826ca8;display:grid;place-items:center;margin:0 auto 11px;font-size:17px}.empty-state b{font-size:12px;display:block}.empty-state p{max-width:330px;margin:5px auto 0;color:var(--muted);font-size:11px;line-height:1.6}
+.quick-links{display:grid;gap:9px}.quick-link{display:flex;align-items:center;gap:11px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff}.quick-link:hover{background:#fafafd}.quick-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:15px;flex:none}.quick-link b{font-size:11px;display:block}.quick-link small{font-size:10px;color:var(--muted)}.quick-link em{margin-left:auto;color:#a0a3ae;font-style:normal;font-size:17px}
+.section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.course{display:flex;gap:14px;align-items:center;padding:15px;background:#fff;border:1px solid var(--line);border-radius:12px}.course-icon{height:48px;width:58px;border-radius:10px;display:grid;place-items:center;font-size:20px;flex:none}.course b{font-size:12px;display:block}.course p{font-size:10px;color:var(--muted);margin:4px 0 0}.placeholder-tag{font-size:9px;color:#8c7eaa;background:#f2eef8;border-radius:20px;padding:4px 7px;white-space:nowrap}
+.page-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}.page-panel h2{font-size:16px;margin:0 0 6px}.page-panel>p{font-size:12px;color:var(--muted);margin:0 0 18px}.wide-empty{min-height:220px;display:grid;place-items:center}
+footer{border-top:1px solid var(--line);padding:19px 34px;color:#9a9daa;font-size:10px}
+@media(max-width:850px){.layout{grid-template-columns:190px 1fr}.sidebar{padding:20px 10px}.content{padding:25px 22px}.topbar{padding:0 22px}.columns{grid-template-columns:1fr}}
+@media(max-width:620px){.layout{display:block}.sidebar{position:fixed;z-index:10;left:0;top:0;width:245px;transform:translateX(-105%);transition:transform .2s;box-shadow:15px 0 45px #2223}.sidebar.open{transform:translateX(0)}.topbar{height:58px;padding:0 16px}.menu-toggle{display:block}.breadcrumbs{margin-right:auto;margin-left:12px}.status{display:none}.content{padding:24px 15px 45px}.intro h1{font-size:23px}.welcome{padding:20px;align-items:flex-start}.welcome h2{font-size:18px}.welcome-art{width:65px;height:65px;font-size:9px}.columns{grid-template-columns:1fr}.section-grid{grid-template-columns:1fr}.panel{padding:15px}footer{padding:18px 15px}}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="rail" aria-label="Быстрая навигация">
-<div class="logo">Л</div>
-<a class="active" href="#home" title="Главная">⌂</a><a href="#start" title="Быстрый старт">✦</a><a href="#sections" title="Разделы">▦</a><a href="#events" title="Расписание">◷</a><a href="#support" title="Помощь">?</a><a class="bottom" href="#support" title="Поддержка">♡</a>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="#" data-page="home"><span class="brand-icon">Л</span><span><b>ЛИГА СИЛЬНЫХ ЛЮДЕЙ</b><small>ЗАКРЫТЫЙ КЛУБ</small></span></a>
+<div class="nav-label">Клуб</div>
+<nav class="nav" aria-label="Основная навигация">
+<button class="active" data-page="home"><span class="ico">⌂</span>Главная</button>
+<button data-page="learning"><span class="ico">▤</span>Обучение</button>
+<button data-page="live"><span class="ico">◷</span>Эфиры</button>
+<button data-page="library"><span class="ico">▥</span>Библиотека</button>
+<button data-page="community"><span class="ico">◎</span>Сообщество</button>
+</nav>
+<div class="nav-label">Личное</div>
+<nav class="nav"><button data-page="profile"><span class="ico">♙</span>Мой профиль</button></nav>
+<div class="account"><span class="avatar">У</span><span><b>Участник клуба</b><small>Демо-профиль</small></span></div>
 </aside>
-<div class="workspace" id="home">
-<header class="top">
-<nav class="tabs"><a class="active" href="#home">Главная</a><a href="#sections">Разделы клуба</a><a href="#events">Расписание</a><a href="#support">Помощь</a></nav>
-<label class="search"><span>⌕</span><input id="search" type="search" placeholder="Найти раздел..." aria-label="Поиск по разделам"></label>
-</header>
-<main class="content">
-<div class="welcome"><div><div class="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО УЧАСТНИКА</div><h1>Добро пожаловать в Лигу</h1><p>Все материалы и возможности клуба — в одном понятном меню.</p></div><div class="date">ЛИГА СИЛЬНЫХ ЛЮДЕЙ</div></div>
-<div class="grid">
-<div class="left">
-<section class="feature" id="start"><div class="feature-copy"><div class="eyebrow">С ЧЕГО НАЧАТЬ</div><h2>Всё просто.<br>Начните с первого шага.</h2><p>Короткая инструкция поможет освоиться в клубе, понять структуру и быстро найти нужные материалы.</p><a class="primary" href="#steps">Открыть инструкцию&nbsp; ↗</a></div><div class="feature-mark">СИЛЬНЫЕ<br>ЛЮДИ<br>ВМЕСТЕ</div></section>
-<div class="info-row">
-<div class="info"><div class="symbol" style="background:#fbf0c9">✦</div><b>Быстрый старт</b><small>Для новых участников</small></div>
-<div class="info"><div class="symbol" style="background:#e5f2e8">◷</div><b>Расписание</b><small>Эфиры и встречи</small></div>
-<div class="info"><div class="symbol" style="background:#f2e7fb">▤</div><b>Обучение</b><small>Курсы и записи</small></div>
-<div class="info"><div class="symbol" style="background:#f9e5ef">♡</div><b>Поддержка</b><small>Помощь куратора</small></div>
-</div>
-<section class="description" id="steps"><h3>Как пользоваться клубом</h3>
-<div class="step"><span class="step-num">1</span><div><b>Выберите нужный раздел</b><p>Все направления клуба собраны справа. Нажмите на название, чтобы перейти к материалам.</p></div></div>
-<div class="step"><span class="step-num">2</span><div><b>Не помните, где искать?</b><p>Введите ключевое слово в строку поиска — например, «эфир», «курс» или «VPN».</p></div></div>
-<div class="step"><span class="step-num">3</span><div><b>Нужна помощь?</b><p>Напишите куратору через раздел поддержки. Вам подскажут, куда перейти.</p></div></div>
+<main>
+<header class="topbar"><button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button><div class="breadcrumbs">Лига <span> / </span> <b id="crumb">Главная</b></div><div class="top-right"><span class="status">Демо-версия платформы</span></div></header>
+<div class="content">
+<section class="page active" id="page-home">
+<div class="intro"><div class="eyebrow">ВАШЕ ПРОСТРАНСТВО В КЛУБЕ</div><h1>Добро пожаловать</h1><p>Здесь собраны обучение, встречи и материалы Лиги.</p></div>
+<div class="welcome"><div class="welcome-copy"><div class="eyebrow">ЛИГА СИЛЬНЫХ ЛЮДЕЙ</div><h2>Рады видеть вас в клубе.</h2><p>Выберите нужный раздел в меню. Материалы и расписание будут появляться здесь по мере наполнения платформы.</p></div><div class="welcome-art">РАСТЁМ<br>ВМЕСТЕ</div></div>
+<div class="columns">
+<section class="panel"><div class="panel-title"><h3>Продолжить обучение</h3><span>МОИ МАТЕРИАЛЫ</span></div><div class="empty-state"><div class="empty-icon">▤</div><b>Пока здесь пусто</b><p>Когда команда добавит курсы и уроки, они появятся в этом разделе.</p></div></section>
+<div style="display:grid;gap:14px;align-content:start">
+<section class="panel"><div class="panel-title"><h3>Ближайшие эфиры</h3><span>РАСПИСАНИЕ</span></div><div class="empty-state"><div class="empty-icon">◷</div><b>События появятся здесь</b><p>Актуальные встречи и ссылки на подключение будут собраны в одном месте.</p></div></section>
+<section class="panel"><div class="panel-title"><h3>Быстрый переход</h3></div><div class="quick-links">
+<a class="quick-link" href="#" data-go="learning"><span class="quick-icon" style="background:#eee8fa">▤</span><span><b>Обучение</b><small>Курсы и уроки</small></span><em>›</em></a>
+<a class="quick-link" href="#" data-go="library"><span class="quick-icon" style="background:#e2f0f3">▥</span><span><b>Библиотека</b><small>Материалы клуба</small></span><em>›</em></a>
+<a class="quick-link" href="#" data-go="community"><span class="quick-icon" style="background:#e9f1e5">◎</span><span><b>Сообщество</b><small>Общение участников</small></span><em>›</em></a>
+</div></section></div></div>
 </section>
+<section class="page" id="page-learning"><div class="intro"><div class="eyebrow">ЗНАНИЯ И ПРАКТИКА</div><h1>Обучение</h1><p>Курсы, программы и уроки клуба.</p></div><div class="page-panel"><div class="wide-empty"><div class="empty-state"><div class="empty-icon">▤</div><b>Раздел готов к наполнению</b><p>Здесь будут опубликованы курсы, уроки и обучающие программы. Пока материалы не добавлены.</p></div></div></div></section>
+<section class="page" id="page-live"><div class="intro"><div class="eyebrow">ВСТРЕЧИ И ТРАНСЛЯЦИИ</div><h1>Эфиры</h1><p>Расписание предстоящих встреч и записи прошедших эфиров.</p></div><div class="page-panel"><div class="wide-empty"><div class="empty-state"><div class="empty-icon">◷</div><b>Расписание пока не опубликовано</b><p>Когда команда добавит события, здесь появятся даты, описание и ссылки для участия. Записи прошедших эфиров будут доступны здесь же.</p></div></div></div></section>
+<section class="page" id="page-library"><div class="intro"><div class="eyebrow">ВСЁ ПОЛЕЗНОЕ В ОДНОМ МЕСТЕ</div><h1>Библиотека</h1><p>Гайды, записи, документы и дополнительные материалы.</p></div><div class="page-panel"><div class="wide-empty"><div class="empty-state"><div class="empty-icon">▥</div><b>Библиотека скоро откроется</b><p>Здесь будет общая база материалов клуба с понятными названиями и категориями.</p></div></div></div></section>
+<section class="page" id="page-community"><div class="intro"><div class="eyebrow">ЛЮДИ И ВЗАИМОДЕЙСТВИЕ</div><h1>Сообщество</h1><p>Пространство для общения и знакомств участников Лиги.</p></div><div class="page-panel"><div class="wide-empty"><div class="empty-state"><div class="empty-icon">◎</div><b>Сообщество готовится к запуску</b><p>Здесь появятся возможности знакомиться, общаться и находить единомышленников.</p></div></div></div></section>
+<section class="page" id="page-profile"><div class="intro"><div class="eyebrow">ВАШ АККАУНТ</div><h1>Мой профиль</h1><p>Личные данные и настройки участника.</p></div><div class="page-panel"><div class="wide-empty"><div class="empty-state"><div class="empty-icon">♙</div><b>Профиль участника</b><p>После подключения регистрации здесь будут отображаться данные аккаунта и настройки доступа.</p></div></div></div></section>
 </div>
-<aside class="right">
-<section class="panel menu-panel" id="sections"><div class="panel-head"><h3>Разделы клуба</h3><span>ВЫБЕРИТЕ РАЗДЕЛ</span></div>
-<div class="menu-list" id="menuList">
-<a class="menu-item" href="#start" data-key="быстрый старт новичок правила"><span class="mini-icon" style="background:#dceef2">✦</span><span><b>Быстрый старт</b><small>Правила и первые шаги</small></span><span class="go">›</span></a>
-<a class="menu-item" href="#events" data-key="навигация расписание эфиры"><span class="mini-icon" style="background:#f2e7fb">◷</span><span><b>Навигация и расписание</b><small>Календарь клуба</small></span><span class="go">›</span></a>
-<a class="menu-item" href="#recordings" data-key="записи эфиров мастер классы"><span class="mini-icon" style="background:#f9e5ef">▷</span><span><b>Записи эфиров</b><small>Эфиры и мастер-классы</small></span><span class="go">›</span></a>
-<a class="menu-item" href="#courses" data-key="курсы гайды уроки обучение"><span class="mini-icon" style="background:#e5f2e8">▤</span><span><b>Курсы и гайды</b><small>Уроки и инструкции</small></span><span class="go">›</span></a>
-<a class="menu-item" href="#molecule" data-key="молекула фаршатова"><span class="mini-icon" style="background:#fbf0c9">⌘</span><span><b>Молекула Фаршатова</b><small>Материалы направления</small></span><span class="go">›</span></a>
-<a class="menu-item" href="#vpn" data-key="vpn подключение"><span class="mini-icon" style="background:#dceef2">⌁</span><span><b>VPN</b><small>Подключение и настройка</small></span><span class="go">›</span></a>
-<a class="menu-item" href="#network" data-key="нетворкинг знакомства участники"><span class="mini-icon" style="background:#f2e7fb">◎</span><span><b>Нетворкинг</b><small>Знакомства и общение</small></span><span class="go">›</span></a>
-<a class="menu-item" href="#author" data-key="об авторе руслан фаршатов"><span class="mini-icon" style="background:#f9e5ef">♙</span><span><b>Об авторе клуба</b><small>О Руслане и проекте</small></span><span class="go">›</span></a>
-<a class="menu-item" href="#library" data-key="библиотека материалы база знаний"><span class="mini-icon" style="background:#e5f2e8">▧</span><span><b>Библиотека Лиги</b><small>Подборки и полезное</small></span><span class="go">›</span></a>
-<a class="menu-item" href="#partner" data-key="партнерская программа подарок другу"><span class="mini-icon" style="background:#fbf0c9">♧</span><span><b>Партнёрская программа</b><small>Пригласить друга</small></span><span class="go">›</span></a>
-</div><div class="no-results" id="empty">Ничего не найдено. Попробуйте другое слово.</div></section>
-<section class="panel club-card" id="events"><div class="panel-head"><h3>Расписание и события</h3><span>ВАЖНО</span></div><div class="club-title">Не пропускайте эфиры</div><p>Откройте раздел расписания, чтобы увидеть актуальные даты, время встреч и ссылки на подключение.</p></section>
-<section class="panel help-card" id="support"><div class="panel-head"><h3>Нужна помощь?</h3><span>ПОДДЕРЖКА</span></div><p>Не нашли материал или не получается перейти в раздел? Куратор поможет разобраться.</p><a class="secondary" href="#support">Написать в поддержку&nbsp; ↗</a></section>
-</aside>
-</div>
+<footer>Лига Сильных Людей · Демонстрационная версия платформы</footer>
 </main>
 </div>
-</div>
 <script>
-const input=document.getElementById('search'),items=[...document.querySelectorAll('.menu-item')],empty=document.getElementById('empty');
-input.addEventListener('input',()=>{const q=input.value.trim().toLocaleLowerCase('ru');let shown=0;items.forEach(a=>{const ok=(a.innerText+' '+a.dataset.key).toLocaleLowerCase('ru').includes(q);a.style.display=ok?'flex':'none';if(ok)shown++});empty.style.display=shown?'none':'block'});
+const pages=['home','learning','live','library','community','profile'],names={home:'Главная',learning:'Обучение',live:'Эфиры',library:'Библиотека',community:'Сообщество',profile:'Мой профиль'};
+function showPage(name){if(!pages.includes(name))return;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('crumb').textContent=names[name];document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'','#'+name)}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();showPage(b.dataset.go)}));
+document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+const initial=location.hash.slice(1);if(pages.includes(initial))showPage(initial);
 </script>
-</body></html>
+</body>
+</html>
