@@ -1,102 +1,91 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#dfe1ef">
-<title>Лига Сильных Людей — личное пространство</title>
+<title>FitFlow — Daily Workout</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#252735;--muted:#8b8e9b;--line:#edf0f4;--lav:#f4e8fc;--blue:#dceef3;--green:#e7f2e8;--yellow:#fff2cf;--pink:#f9e6ef;--orange:#ec704c}
-*{box-sizing:border-box}body{margin:0;background:#dfe1ef;color:var(--ink);font-family:'DM Sans',Arial,sans-serif;font-size:14px}
-button{font:inherit;cursor:pointer}a{text-decoration:none;color:inherit}
-.frame{width:min(1440px,calc(100% - 64px));min-height:calc(100vh - 80px);margin:40px auto;background:#f7f8fb;border-radius:30px;box-shadow:0 20px 60px #43465b10;overflow:hidden;display:grid;grid-template-columns:78px minmax(0,1fr)}
-.rail{background:#fff;border-right:1px solid var(--line);display:flex;align-items:center;flex-direction:column;padding:27px 0 22px;gap:17px}.mark{width:37px;height:37px;border-radius:12px;background:#262938;color:white;display:grid;place-items:center;font-weight:800;font-size:17px;margin-bottom:25px}.rail-btn{width:40px;height:40px;border:0;border-radius:50%;display:grid;place-items:center;color:#989baa;background:transparent}.rail-btn.active{background:var(--orange);color:#fff}.rail-spacer{flex:1}
-.workspace{min-width:0}.top{height:82px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 30px;gap:30px}.tabs{display:flex;gap:32px;align-items:center;flex:1;overflow:auto;white-space:nowrap}.tab{border:0;background:none;color:#a2a5b1;font-size:14px;padding:10px 0}.tab.active{color:#252735;font-weight:700}.tab.active:before{content:'•';color:var(--orange);font-size:20px;margin-right:9px}.search{width:225px;position:relative;flex:none}.search input{width:100%;border:0;background:#f3f4f8;border-radius:11px;padding:12px 12px 12px 36px;font-size:12px;outline:none}.search svg{position:absolute;left:12px;top:11px;width:15px;color:#9a9daa}
-.content{padding:25px 30px 30px}.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(265px,.85fr);gap:20px}.left,.right{min-width:0}.feature{background:var(--blue);height:340px;border-radius:22px;position:relative;overflow:hidden;padding:25px 28px;display:flex;flex-direction:column}.feature:after{content:'ЛИГА';position:absolute;right:-6px;bottom:-37px;font-size:128px;font-weight:800;letter-spacing:-12px;color:#ffffff45;pointer-events:none}.feature-top{position:relative;z-index:1}.feature-top b{font-size:17px}.feature-top p{font-size:12px;color:#7d929a;margin:4px 0}.feature-center{position:absolute;inset:0;display:grid;place-items:center}.play{height:66px;width:66px;border:5px solid #ffffffb8;border-radius:50%;background:#fff;color:#252735;display:grid;place-items:center;box-shadow:0 4px 18px #33424a20}.feature-bottom{position:absolute;bottom:21px;left:28px;z-index:1;font-size:10px;color:#718992;letter-spacing:.1em;font-weight:700}.feature-heart{position:absolute;right:24px;top:22px;border:0;border-radius:10px;width:40px;height:40px;background:#ed6070;color:#fff;display:grid;place-items:center;z-index:2}.feature-heart.saved{background:#df5364}.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:15px 12px 20px;background:#fff;border-radius:0 0 20px 20px}.fact{display:flex;align-items:center;gap:9px;min-width:0}.fact-icon{width:36px;height:36px;flex:none;border-radius:12px;display:grid;place-items:center}.fact b{display:block;font-size:11px;white-space:nowrap}.fact small{display:block;color:#9a9daa;font-size:9px;text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
-.description{background:#fff;border-radius:19px;padding:21px 24px;margin-top:17px}.description h3,.panel h3{font-size:11px;font-weight:800;letter-spacing:.1em;margin:0 0 16px}.desc-row{display:flex;gap:12px;margin:12px 0}.desc-num{height:25px;width:25px;border-radius:50%;background:#292d3c;color:white;display:grid;place-items:center;font-size:10px;flex:none}.desc-row b{font-size:11px}.desc-row p{font-size:10px;color:#888d9b;line-height:1.6;margin:4px 0 0}
-.panel{background:#fff;border-radius:20px;padding:19px;margin-bottom:15px}.panel h3{margin-bottom:15px}.lesson-list{display:grid;gap:10px}.lesson{display:flex;align-items:center;gap:11px;padding:7px;border-radius:12px;border:0;background:#fff;text-align:left;width:100%;transition:background .15s}.lesson:hover,.lesson.selected{background:#f7f7fb}.lesson-thumb{width:76px;height:61px;border-radius:12px;flex:none;display:grid;place-items:center;color:#5d6e7a}.lesson-thumb svg{width:22px}.lesson-copy{min-width:0;flex:1}.lesson-copy b{display:block;font-size:10px;line-height:1.35}.lesson-copy small{display:block;color:#9a9daa;font-size:9px;margin-top:5px}.lesson-state{font-size:14px;color:#78b77a;flex:none}
-.member{background:var(--lav);border-radius:20px;padding:21px}.member-top{display:flex;justify-content:space-between;align-items:center}.member-level{display:flex;gap:10px;align-items:center}.level-icon{width:40px;height:40px;border-radius:50%;background:#fff9;display:grid;place-items:center;font-size:18px}.member b{font-size:12px}.member small{display:block;color:#8c7a9a;font-size:9px;margin-top:3px}.member-count{text-align:right}.member-count b{font-size:18px}.member h4{font-size:9px;letter-spacing:.1em;margin:22px 0 10px}.avatars{display:flex;align-items:center}.friend{width:31px;height:31px;border:2px solid var(--lav);border-radius:50%;margin-right:-7px;background:#fff;display:grid;place-items:center;font-size:13px}.more{margin-left:15px;font-size:10px;color:#84728f}.member-action{margin-left:auto;width:36px;height:36px;border:0;border-radius:50%;background:var(--orange);color:white;display:grid;place-items:center}
-.mobile-menu{display:none}
-@media(max-width:900px){.frame{width:calc(100% - 28px);margin:14px auto;grid-template-columns:60px minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr) 270px}.top{padding:0 20px;gap:18px}.content{padding:20px}.feature{height:300px}.facts{grid-template-columns:repeat(2,1fr);row-gap:13px}}
-@media(max-width:680px){body{background:#f7f8fb}.frame{width:100%;margin:0;min-height:100vh;border-radius:0;display:block}.rail{display:none}.top{height:auto;min-height:68px;display:block;padding:12px 15px}.tabs{gap:22px;padding-bottom:11px}.tab{font-size:12px}.search{width:100%}.content{padding:17px 14px 28px}.grid{grid-template-columns:1fr;gap:15px}.feature{height:260px;padding:19px}.feature:after{font-size:90px}.feature-bottom{left:19px}.feature-heart{right:15px;top:15px}.facts{padding:13px 8px;gap:12px 5px}.fact{gap:7px}.fact-icon{height:31px;width:31px}.fact b{font-size:10px}.fact small{font-size:8px}.right{display:grid;grid-template-columns:1fr}.panel{padding:16px}.lesson-thumb{width:67px;height:53px}.description{padding:18px}.mobile-menu{display:inline-grid}}
+:root{--outside:#dfe1ef;--canvas:#f8f9fc;--ink:#20222b;--muted:#9296a4;--line:#edf0f5;--orange:#f16b3e;--lav:#f3e7fb;--blue:#d8edf2;--green:#e9f4e8;--pink:#f8e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--outside);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);padding:clamp(12px,5.5vw,84px)}button{font:inherit;cursor:pointer}.app{max-width:1248px;margin:auto;min-height:880px;background:var(--canvas);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:92px minmax(0,1fr);box-shadow:0 20px 60px #555b7912}.rail{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:28px 0 24px;gap:16px}.logo{width:34px;height:34px;margin-bottom:130px;display:grid;place-items:center;font-weight:900;font-size:27px;color:#181a20;transform:rotate(-25deg)}.rail-btn{width:48px;height:48px;border:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:#9da1ad}.rail-btn.active{background:var(--orange);color:white}.rail-btn.profile{margin-top:auto;background:#f1eafa;color:#6f5c94}.main{min-width:0}.top{height:88px;background:#fff;display:flex;align-items:center;gap:32px;padding:0 40px;border-bottom:1px solid var(--line)}.days{display:flex;align-items:center;gap:38px;flex:1;overflow:auto}.day{border:0;background:none;color:#a6a9b4;white-space:nowrap;font-size:16px;padding:12px 0}.day.active{color:#252733;font-weight:700}.day.active:before{content:"•";color:#20222b;margin-right:12px;font-size:22px}.search{width:225px;position:relative;flex:none}.search input{width:100%;border:0;border-radius:12px;background:#f5f6f9;padding:12px 12px 12px 37px;outline:none;font-size:12px}.search svg{position:absolute;left:13px;top:12px;color:#9ba0ad;width:16px}.layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,.9fr);gap:28px;padding:22px 34px 34px}.left{min-width:0}.exercise-hero{height:444px;background:var(--blue);border-radius:26px;position:relative;overflow:hidden}.hero-photo{width:100%;height:100%;object-fit:cover;object-position:center 46%;display:block}.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(213,239,244,.88),transparent 45%,rgba(255,255,255,.04))}.hero-heading{position:absolute;top:30px;left:32px}.hero-heading h1{font-size:23px;margin:0 0 7px;font-weight:700}.hero-heading p{margin:0;color:#82909a;font-size:13px}.heart{position:absolute;right:30px;top:30px;width:46px;height:46px;border:0;border-radius:14px;background:#f05265;color:white;display:grid;place-items:center;box-shadow:0 6px 15px #e85d6d35}.heart.off{background:#fff;color:#f05265}.volume{position:absolute;right:30px;top:135px;height:175px;width:54px;background:#ffffffa8;backdrop-filter:blur(8px);border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}.volume input{width:92px;transform:rotate(-90deg);accent-color:#20242d}.volume svg{width:17px}.play{position:absolute;left:42px;bottom:34px;width:84px;height:84px;border-radius:50%;background:#fff;border:6px solid #ffffffbd;outline:4px solid #f1794d;color:#20232d;display:grid;place-items:center;box-shadow:0 3px 14px #3332}.play svg{width:25px;height:25px;fill:currentColor}.exercise-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#fff;border-radius:0 0 22px 22px;padding:22px 24px}.meta{display:flex;align-items:center;gap:10px;min-width:0}.meta-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none}.meta-icon svg{width:17px}.meta b{display:block;font-size:14px;white-space:nowrap}.meta small{display:block;font-size:9px;color:#777d8b;letter-spacing:.06em;margin-top:3px}.description{margin-top:24px;background:#fff;border-radius:22px;padding:28px 32px;min-height:230px}.description h2{font-size:12px;letter-spacing:.1em;margin:0 0 22px}.desc-row{display:flex;gap:14px;align-items:flex-start}.desc-num{width:29px;height:29px;border-radius:50%;background:#222633;color:#fff;display:grid;place-items:center;font-size:11px;flex:none}.desc-copy b{font-size:13px}.desc-copy p{font-size:11px;line-height:1.7;color:#737988;margin:6px 0 14px}.right{display:flex;flex-direction:column;gap:20px}.side-card{background:#fff;border-radius:24px;padding:27px 27px 22px}.side-card h2{font-size:11px;letter-spacing:.12em;margin:0 0 22px}.exercise-list{display:grid;gap:18px}.exercise{display:grid;grid-template-columns:100px minmax(0,1fr) 24px;gap:15px;align-items:center;border:0;padding:0;background:none;text-align:left;border-radius:12px}.thumb{height:70px;width:100px;border-radius:16px;object-fit:cover;background:#e4edf0}.exercise-copy b{font-size:12px;display:block;line-height:1.3}.exercise-copy small{display:block;color:#858a97;font-size:9px;margin-top:8px;white-space:nowrap}.exercise-copy small span{margin-right:8px}.state{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;color:#fff;background:#67c96d}.state.pending{background:#f3b37e}.state.stop{background:#ed6473}.exercise.selected .exercise-copy b{color:#7a5ab0}.exercise.selected .thumb{outline:3px solid #eee5fa}.profile-card{background:var(--lav);border-radius:24px;padding:26px 27px;min-height:235px}.profile-top{display:flex;align-items:center;justify-content:space-between}.level{display:flex;gap:12px;align-items:center}.level-badge{width:48px;height:48px;border-radius:50%;background:#fff9;display:grid;place-items:center;font-size:21px}.level b{font-size:16px;letter-spacing:.04em}.level small{display:block;color:#8e819b;font-size:9px;margin-top:4px}.points{text-align:center;font-size:15px;font-weight:700}.points small{display:block;font-size:9px;color:#8e819b;font-weight:500;margin-top:3px}.friends-title{font-size:10px;letter-spacing:.1em;margin:27px 0 15px}.friends{display:flex;align-items:center}.friend{width:38px;height:38px;border-radius:50%;border:3px solid var(--lav);margin-right:-9px;background:#fff;display:grid;place-items:center;font-size:17px}.more{font-size:10px;color:#6f667d;background:#fff9;border-radius:20px;padding:7px 9px;margin-left:17px}.invite{margin-left:auto;border:0;width:44px;height:44px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center}.invite svg{width:17px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#222633;color:white;padding:11px 16px;border-radius:10px;font-size:12px;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1050px){body{padding:20px}.app{grid-template-columns:70px 1fr}.layout{padding:20px;gap:18px;grid-template-columns:minmax(0,1.4fr) minmax(260px,.9fr)}.top{padding:0 24px}.days{gap:23px}.exercise-hero{height:370px}.side-card{padding:20px}.exercise{grid-template-columns:75px minmax(0,1fr) 20px;gap:10px}.thumb{width:75px;height:60px}.exercise-meta{padding:16px}.meta{gap:7px}.meta-icon{width:34px;height:34px}.meta b{font-size:11px}}
+@media(max-width:720px){body{padding:0;background:var(--canvas)}.app{display:block;border-radius:0;min-height:100vh}.rail{display:none}.top{height:auto;min-height:72px;padding:13px 16px;display:block}.days{gap:22px;margin-bottom:10px}.day{font-size:13px}.search{width:100%}.layout{display:flex;flex-direction:column;padding:16px;gap:17px}.exercise-hero{height:min(64vw,370px);min-height:240px;border-radius:19px}.hero-heading{top:19px;left:19px}.hero-heading h1{font-size:18px}.hero-heading p{font-size:11px}.heart{right:17px;top:17px;width:38px;height:38px}.volume{right:17px;top:92px;height:135px;width:43px}.play{width:65px;height:65px;left:23px;bottom:23px}.exercise-meta{grid-template-columns:repeat(2,1fr);padding:15px 12px;gap:14px}.meta b{font-size:12px}.description{margin-top:15px;padding:22px}.right{display:grid;grid-template-columns:1fr}.side-card{padding:22px}.exercise-list{gap:13px}.exercise{grid-template-columns:84px minmax(0,1fr) 22px}.thumb{width:84px;height:62px}.profile-card{min-height:200px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="frame">
-<aside class="rail" aria-label="Быстрые разделы">
-<div class="mark">Л</div>
-<button class="rail-btn active" data-tab="overview" aria-label="Обзор"><i data-lucide="layout-dashboard"></i></button>
-<button class="rail-btn" data-tab="learning" aria-label="Обучение"><i data-lucide="book-open"></i></button>
-<button class="rail-btn" data-tab="events" aria-label="Эфиры"><i data-lucide="calendar-days"></i></button>
-<button class="rail-btn" data-tab="community" aria-label="Сообщество"><i data-lucide="users"></i></button>
-<button class="rail-btn" data-tab="profile" aria-label="Профиль"><i data-lucide="user-round"></i></button>
-<div class="rail-spacer"></div><button class="rail-btn" data-tab="help" aria-label="Помощь"><i data-lucide="circle-help"></i></button>
+<div class="app">
+<aside class="rail">
+<div class="logo">ϟ</div>
+<button class="rail-btn" aria-label="Dashboard" data-toast="Dashboard"><i data-lucide="layout-dashboard"></i></button>
+<button class="rail-btn active" aria-label="Workout" data-toast="Workout"><i data-lucide="circle-play"></i></button>
+<button class="rail-btn" aria-label="Friends" data-toast="Friends"><i data-lucide="users"></i></button>
+<button class="rail-btn" aria-label="Progress" data-toast="Progress"><i data-lucide="target"></i></button>
+<button class="rail-btn" aria-label="Settings" data-toast="Settings"><i data-lucide="settings"></i></button>
+<button class="rail-btn profile" aria-label="Profile" data-toast="Profile"><i data-lucide="user-round"></i></button>
 </aside>
-<div class="workspace">
+<main class="main">
 <header class="top">
-<nav class="tabs" aria-label="Разделы платформы">
-<button class="tab active" data-tab="overview">Обзор</button>
-<button class="tab" data-tab="learning">Обучение</button>
-<button class="tab" data-tab="events">Эфиры</button>
-<button class="tab" data-tab="library">Библиотека</button>
+<nav class="days" aria-label="Workout days">
+<button class="day active" data-day="1">Day 1&nbsp; 🐣</button><button class="day" data-day="2">Day 2</button><button class="day" data-day="3">Day 3</button><button class="day" data-day="4">Day 4</button>
 </nav>
-<label class="search"><i data-lucide="search"></i><input id="search" type="search" placeholder="Найти материал..." aria-label="Найти материал"></label>
+<label class="search"><i data-lucide="search"></i><input id="search" placeholder="Search exercises..." aria-label="Search exercises"></label>
 </header>
-<main class="content">
-<div class="grid">
-<div class="left">
-<section class="feature" id="feature">
-<div class="feature-top"><b id="featureTitle">Материал 1/5</b><p id="featureSubtitle">Быстрый старт · знакомство с клубом</p></div>
-<button class="feature-heart" id="favorite" aria-label="Добавить в избранное"><i data-lucide="heart" fill="currentColor"></i></button>
-<div class="feature-center"><button class="play" id="play" aria-label="Открыть материал"><i data-lucide="play" fill="currentColor"></i></button></div>
-<div class="feature-bottom" id="featureType">ВВОДНЫЙ МАТЕРИАЛ · ЛИГА СИЛЬНЫХ ЛЮДЕЙ</div>
-</section>
-<div class="facts">
-<div class="fact"><span class="fact-icon" style="background:var(--yellow);color:#bd9950"><i data-lucide="book-open"></i></span><span><b id="factKind">Знакомство</b><small>РАЗДЕЛ</small></span></div>
-<div class="fact"><span class="fact-icon" style="background:var(--lav);color:#9475b9"><i data-lucide="signal"></i></span><span><b>Для всех</b><small>УРОВЕНЬ</small></span></div>
-<div class="fact"><span class="fact-icon" style="background:var(--green);color:#75a17a"><i data-lucide="clock-3"></i></span><span><b>По желанию</b><small>ВРЕМЯ</small></span></div>
-<div class="fact"><span class="fact-icon" style="background:var(--pink);color:#bd79a0"><i data-lucide="lock-open"></i></span><span><b>Участникам</b><small>ДОСТУП</small></span></div>
+<div class="layout">
+<section class="left">
+<div class="exercise-hero">
+<img class="hero-photo" id="heroPhoto" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1400&q=85" alt="Woman exercising on a mat">
+<div class="hero-shade"></div>
+<div class="hero-heading"><h1 id="heroTitle">Exercise 1/5</h1><p id="heroSubtitle">Abdominal muscles</p></div>
+<button class="heart" id="heart" aria-label="Add to favourites"><i data-lucide="heart" fill="currentColor"></i></button>
+<div class="volume"><i data-lucide="volume-2"></i><input type="range" min="0" max="100" value="65" aria-label="Volume"><i data-lucide="volume-1"></i></div>
+<button class="play" id="play" aria-label="Pause workout"><i data-lucide="pause"></i></button>
 </div>
-<section class="description"><h3>О РАЗДЕЛЕ</h3>
-<div class="desc-row"><span class="desc-num">1</span><div><b>Что здесь находится</b><p id="descriptionText">Короткое знакомство с клубом, его возможностями и принципами. Здесь участник поймёт, с чего начать и куда двигаться дальше.</p></div></div>
-<div class="desc-row"><span class="desc-num">2</span><div><b>Как пользоваться материалами</b><p>Выберите нужный пункт в списке справа. Описание, видео и дополнительные файлы появятся здесь после наполнения платформы.</p></div></div>
-</section>
+<div class="exercise-meta">
+<div class="meta"><span class="meta-icon" style="background:#fbf0c9;color:#d9a63c"><i data-lucide="person-standing"></i></span><span><b id="type">Stretching</b><small>EXERCISE</small></span></div>
+<div class="meta"><span class="meta-icon" style="background:#eee8fa;color:#9b7bd0"><i data-lucide="dumbbell"></i></span><span><b id="difficulty">2</b><small>DIFFICULT</small></span></div>
+<div class="meta"><span class="meta-icon" style="background:#e8f3e9;color:#69a878"><i data-lucide="clock-3"></i></span><span><b id="total">45 sec</b><small>TOTAL TIME</small></span></div>
+<div class="meta"><span class="meta-icon" style="background:#f8e8f0;color:#cb76a4"><i data-lucide="hourglass"></i></span><span><b id="remaining">30 sec</b><small>REAL TIME</small></span></div>
 </div>
+<section class="description"><h2>DESCRIPTION</h2><div class="desc-row"><span class="desc-num">1</span><div class="desc-copy"><b id="descTitle">Start point:</b><p id="descriptionText">Begin in a kneeling position, hands on thighs and toes curled underneath the buttocks.</p><b>Actions</b><p id="actionsText">Move forward on the knees bringing the forearms to the floor, hands close together. Lift the legs and take a controlled breath.</p></div></div></section>
+</section>
 <aside class="right">
-<section class="panel"><h3>СОДЕРЖАНИЕ</h3><div class="lesson-list" id="lessonList">
-<button class="lesson selected" data-index="0"><span class="lesson-thumb" style="background:#dceef3"><i data-lucide="compass"></i></span><span class="lesson-copy"><b>Быстрый старт</b><small>Знакомство · 5 материалов</small></span><span class="lesson-state">◔</span></button>
-<button class="lesson" data-index="1"><span class="lesson-thumb" style="background:#eee2f7"><i data-lucide="graduation-cap"></i></span><span class="lesson-copy"><b>Обучение</b><small>Курсы и уроки</small></span><span class="lesson-state">○</span></button>
-<button class="lesson" data-index="2"><span class="lesson-thumb" style="background:#dff0e5"><i data-lucide="calendar-days"></i></span><span class="lesson-copy"><b>Эфиры и встречи</b><small>Расписание и записи</small></span><span class="lesson-state">○</span></button>
-<button class="lesson" data-index="3"><span class="lesson-thumb" style="background:#f9e3eb"><i data-lucide="library"></i></span><span class="lesson-copy"><b>Библиотека Лиги</b><small>Гайды и материалы</small></span><span class="lesson-state">○</span></button>
+<section class="side-card"><h2>EXERCISES</h2><div class="exercise-list" id="exerciseList">
+<button class="exercise selected" data-index="0"><img class="thumb" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=300&q=75" alt=""><span class="exercise-copy"><b>Abdominal muscles</b><small>◷ &nbsp; 05 mins &nbsp; ⚡ &nbsp; Local</small></span><span class="state pending">◔</span></button>
+<button class="exercise" data-index="1"><img class="thumb" src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=300&q=75" alt=""><span class="exercise-copy"><b>Jumping on ball</b><small>◷ &nbsp; 12 mins &nbsp; ⚡ &nbsp; Full body</small></span><span class="state">✓</span></button>
+<button class="exercise" data-index="2"><img class="thumb" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=300&q=75" alt=""><span class="exercise-copy"><b>With dumbbells</b><small>◷ &nbsp; 10 mins &nbsp; ⚡ &nbsp; Full body</small></span><span class="state">✓</span></button>
+<button class="exercise" data-index="3"><img class="thumb" src="https://images.unsplash.com/photo-1546483875-ad9014c88eba?auto=format&fit=crop&w=300&q=75" alt=""><span class="exercise-copy"><b>Jumping</b><small>◷ &nbsp; 07 mins &nbsp; ⚡ &nbsp; Cardio</small></span><span class="state stop">•</span></button>
 </div></section>
-<section class="member"><div class="member-top"><div class="member-level"><span class="level-icon">✦</span><span><b>УЧАСТНИК КЛУБА</b><small>ВАШ ПРОФИЛЬ</small></span></div><div class="member-count"><b>—</b><small>СТАТУС</small></div></div><h4>МОИ РАЗДЕЛЫ</h4><div class="avatars"><span class="friend">📘</span><span class="friend">🎥</span><span class="friend">📚</span><span class="friend">◎</span><span class="more">4 раздела</span><button class="member-action" data-tab="profile" aria-label="Открыть профиль"><i data-lucide="arrow-up-right"></i></button></div></section>
-<section class="panel"><h3>НУЖНА ПОМОЩЬ?</h3><div style="font-size:11px;color:#85899a;line-height:1.65">Если не нашли нужное или возник вопрос по доступу, обратитесь к команде клуба.</div><button id="helpBtn" style="margin-top:12px;border:0;border-radius:8px;background:#f2eef8;color:#75618f;padding:9px 12px;font-size:10px;font-weight:700">Связаться с поддержкой</button></section>
+<section class="profile-card">
+<div class="profile-top"><div class="level"><span class="level-badge">🐣</span><span><b>BEGINNER</b><small>YOUR LEVEL</small></span></div><div class="points">♟<br>1021<small>POINTS</small></div></div>
+<div class="friends-title">MY FRIENDS</div>
+<div class="friends"><span class="friend">👩🏻</span><span class="friend">👩🏼</span><span class="friend">👩🏽</span><span class="friend">👩🏻‍🦰</span><span class="more">+10</span><button class="invite" id="invite" aria-label="Invite friends"><i data-lucide="gift"></i></button></div>
+</section>
 </aside>
 </div>
 </main>
 </div>
-</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const content={
-overview:{title:'Материал 1/5',subtitle:'Быстрый старт · знакомство с клубом',kind:'Знакомство',type:'ВВОДНЫЙ МАТЕРИАЛ · ЛИГА СИЛЬНЫХ ЛЮДЕЙ',description:'Короткое знакомство с клубом, его возможностями и принципами. Здесь участник поймёт, с чего начать и куда двигаться дальше.'},
-learning:{title:'Обучение',subtitle:'Курсы · уроки · практические материалы',kind:'Обучение',type:'ОБУЧАЮЩИЕ МАТЕРИАЛЫ КЛУБА',description:'В этом разделе будут собраны учебные программы, уроки и практические задания. Материалы добавим позже.'},
-events:{title:'Эфиры и встречи',subtitle:'Расписание · трансляции · записи',kind:'События',type:'ВСТРЕЧИ И ЭФИРЫ ЛИГИ',description:'Здесь появится календарь встреч, ссылки для подключения и записи прошедших эфиров.'},
-library:{title:'Библиотека Лиги',subtitle:'Гайды · документы · полезные материалы',kind:'Библиотека',type:'БАЗА ЗНАНИЙ КЛУБА',description:'Подборки и дополнительные материалы клуба будут собраны здесь и разложены по понятным категориям.'},
-community:{title:'Сообщество',subtitle:'Участники · общение · знакомства',kind:'Сообщество',type:'ЛЮДИ ЛИГИ',description:'Пространство для общения участников, обмена опытом и поиска единомышленников.'},
-profile:{title:'Мой профиль',subtitle:'Личные данные · доступ к клубу',kind:'Профиль',type:'ЛИЧНЫЙ КАБИНЕТ УЧАСТНИКА',description:'Здесь будут отображаться данные участника и его доступ к разделам клуба.'},
-help:{title:'Поддержка',subtitle:'Помощь участникам клуба',kind:'Поддержка',type:'МЫ ПОМОЖЕМ РАЗОБРАТЬСЯ',description:'Контакты команды и ответы на частые вопросы появятся здесь.'}
-};
-function openTab(key){const d=content[key]||content.overview;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===key));document.getElementById('featureTitle').textContent=d.title;document.getElementById('featureSubtitle').textContent=d.subtitle;document.getElementById('factKind').textContent=d.kind;document.getElementById('featureType').textContent=d.type;document.getElementById('descriptionText').textContent=d.description;document.querySelectorAll('.lesson').forEach((x,i)=>x.classList.toggle('selected',i===({overview:0,learning:1,events:2,library:3}[key]??-1)));document.getElementById('search').value='';document.querySelectorAll('.lesson').forEach(x=>x.style.display='flex')}
-document.querySelectorAll('[data-tab]').forEach(x=>x.addEventListener('click',()=>openTab(x.dataset.tab)));
-document.querySelectorAll('.lesson').forEach(x=>x.addEventListener('click',()=>openTab(['overview','learning','events','library'][Number(x.dataset.index)])));
-document.getElementById('favorite').addEventListener('click',e=>{e.currentTarget.classList.toggle('saved');e.currentTarget.setAttribute('aria-pressed',e.currentTarget.classList.contains('saved')?'true':'false')});
-document.getElementById('play').addEventListener('click',()=>{document.getElementById('featureSubtitle').textContent='Видео и материалы будут добавлены командой клуба'});
-document.getElementById('helpBtn').addEventListener('click',()=>openTab('help'));
-document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLocaleLowerCase('ru');document.querySelectorAll('.lesson').forEach(x=>x.style.display=x.innerText.toLocaleLowerCase('ru').includes(q)?'flex':'none')});
-if(window.lucide)lucide.createIcons();
+lucide.createIcons();
+const exercises=[
+{title:"Abdominal muscles",type:"Stretching",difficulty:"2",total:"45 sec",remaining:30,desc:"Begin in a kneeling position, hands on thighs and toes curled underneath the buttocks.",actions:"Move forward on the knees bringing the forearms to the floor, hands close together. Lift the legs and take a controlled breath.",img:"https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1400&q=85"},
+{title:"Jumping on ball",type:"Balance",difficulty:"3",total:"60 sec",remaining:60,desc:"Sit tall on the exercise ball with both feet planted firmly on the floor.",actions:"Engage your core and make small controlled bounces while keeping your balance.",img:"https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=1400&q=85"},
+{title:"With dumbbells",type:"Strength",difficulty:"3",total:"50 sec",remaining:50,desc:"Stand with your feet shoulder-width apart and hold a dumbbell in each hand.",actions:"Bend your elbows and lift the weights with control. Keep your back straight throughout the movement.",img:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1400&q=85"},
+{title:"Jumping",type:"Cardio",difficulty:"2",total:"40 sec",remaining:40,desc:"Stand upright with your feet together and arms relaxed by your sides.",actions:"Jump lightly, landing softly through the balls of your feet. Keep a steady rhythm.",img:"https://images.unsplash.com/photo-1546483875-ad9014c88eba?auto=format&fit=crop&w=1400&q=85"}
+];
+let current=0,playing=true,seconds=30,timer=null;
+const $=id=>document.getElementById(id);
+function toast(message){$('toast').textContent=message;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1900)}
+function selectExercise(i){current=i;const e=exercises[i];$('heroTitle').textContent='Exercise '+(i+1)+'/5';$('heroSubtitle').textContent=e.title;$('heroPhoto').src=e.img;$('type').textContent=e.type;$('difficulty').textContent=e.difficulty;$('total').textContent=e.total;seconds=e.remaining;$('remaining').textContent=seconds+' sec';$('descTitle').textContent='Start point:';$('descriptionText').textContent=e.desc;$('actionsText').textContent=e.actions;document.querySelectorAll('.exercise').forEach((b,n)=>b.classList.toggle('selected',n===i));}
+document.querySelectorAll('.exercise').forEach(b=>b.addEventListener('click',()=>selectExercise(Number(b.dataset.index))));
+document.querySelectorAll('.day').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.day').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectExercise(0);toast('Day '+b.dataset.day+' selected')}));
+$('heart').addEventListener('click',()=>{$('heart').classList.toggle('off');toast($('heart').classList.contains('off')?'Removed from favourites':'Added to favourites')});
+$('play').addEventListener('click',()=>{playing=!playing;$('play').innerHTML=playing?'<i data-lucide="pause"></i>':'<i data-lucide="play"></i>';lucide.createIcons();$('play').setAttribute('aria-label',playing?'Pause workout':'Resume workout');toast(playing?'Workout resumed':'Workout paused')});
+$('invite').addEventListener('click',()=>toast('Invite link copied (demo)'));
+document.querySelectorAll('[data-toast]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.toast)));
+$('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();let count=0;document.querySelectorAll('.exercise').forEach((b,i)=>{const show=exercises[i].title.toLowerCase().includes(q);b.style.display=show?'grid':'none';if(show)count++});if(!count)toast('No exercises found')});
+timer=setInterval(()=>{if(!playing)return;if(seconds>0){seconds--;$('remaining').textContent=seconds+' sec'}else{playing=false;$('play').innerHTML='<i data-lucide="play"></i>';lucide.createIcons();toast('Exercise complete')}} ,1000);
 </script>
-</body>
-</html>
+</body></html>
