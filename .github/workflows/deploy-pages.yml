@@ -32,3 +32,5 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+# Fresh deployment run: avoid reusing the run with duplicate Pages artifacts.
