@@ -98,11 +98,11 @@ $('heart').addEventListener('click',()=>{if(favouriteTracks.has(trackIndex)){fav
 const music=$('siteMusic');
 const songUrl=music.src;
 const playlist=[
- {title:'Сильные люди',artist:'Руслан Фаршатов',src:songUrl,placeholder:false},
- {title:'Название песни 2',artist:'Заглушка',src:songUrl,placeholder:true},
- {title:'Название песни 3',artist:'Заглушка',src:songUrl,placeholder:true},
- {title:'Название песни 4',artist:'Заглушка',src:songUrl,placeholder:true},
- {title:'Название песни 5',artist:'Заглушка',src:songUrl,placeholder:true}
+ {title:'Сильные люди',artist:'Руслан Фаршатов',src:songUrl,image:exercises[0].img,placeholder:false},
+ {title:'Название песни 2',artist:'Заглушка',src:songUrl,image:exercises[1].img,placeholder:true},
+ {title:'Название песни 3',artist:'Заглушка',src:songUrl,image:exercises[2].img,placeholder:true},
+ {title:'Название песни 4',artist:'Заглушка',src:songUrl,image:exercises[3].img,placeholder:true},
+ {title:'Название песни 5',artist:'Заглушка',src:songUrl,image:'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1400&q=85',placeholder:true}
 ];
 let trackIndex=0;
 function updateMusicButton(){playing=!music.paused;$('play').innerHTML=playing?'<i data-lucide="pause"></i>':'<i data-lucide="play"></i>';if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();$('play').setAttribute('aria-label',playing?'Pause music':'Play music');}
@@ -110,7 +110,7 @@ $('play').addEventListener('click',async()=>{if(music.paused){try{await music.pl
 music.addEventListener('play',updateMusicButton);
 music.addEventListener('pause',updateMusicButton);
 function renderPlaylist(){ $('playlist').innerHTML=playlist.map((track,i)=>'<button type="button" class="playlist-track '+(i===trackIndex?'active':'')+'" data-track="'+i+'"><span class="album-cover cover-'+(i+1)+'"><i data-lucide="music-2"></i></span><span class="playlist-copy"><b>'+track.title+'</b><small>'+track.artist+'</small></span><span class="playlist-status">'+(favouriteTracks.has(i)?'♥':(i===trackIndex?'Играет':'♡'))+'</span></button>').join('');if(window.lucide&&window.lucide.createIcons)window.lucide.createIcons();$('playlist').querySelectorAll('[data-track]').forEach(button=>button.addEventListener('click',()=>selectTrack(Number(button.dataset.track))));}
-function updatePlaylistDisplay(){const track=playlist[trackIndex];$('trackIndex').textContent=(trackIndex+1)+' / '+playlist.length;document.querySelector('.track-info span').textContent=track.artist;document.querySelector('.track-info b').textContent=track.title;syncHeart();renderPlaylist();renderFavourites();}
+function updatePlaylistDisplay(){const track=playlist[trackIndex];$('trackIndex').textContent=(trackIndex+1)+' / '+playlist.length;document.querySelector('.track-info span').textContent=track.artist;document.querySelector('.track-info b').textContent=track.title;$('heroTitle').textContent=track.title;$('heroPhoto').src=track.image;syncHeart();renderPlaylist();renderFavourites();}
 async function selectTrack(index){const wasPlaying=!music.paused;trackIndex=(index+playlist.length)%playlist.length;const track=playlist[trackIndex];$('durationTime').textContent='--:--';$('currentTime').textContent='0:00';$('trackProgress').value=0;$('trackProgress').style.setProperty('--progress','0%');updatePlaylistDisplay();music.pause();music.src=track.src;music.load();if(wasPlaying){try{await music.play();}catch(error){toast('Не удалось воспроизвести файл.');}}}
 function switchTrack(step){return selectTrack(trackIndex+step);}
 $('trackPrev').addEventListener('click',()=>switchTrack(-1));
