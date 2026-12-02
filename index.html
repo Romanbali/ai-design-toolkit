@@ -44,7 +44,7 @@
 <section class="audio-player" aria-label="Аудиоплеер">
   <div class="player-heading">
     <div class="track-info"><span>Руслан Фаршатов</span><b>Сильные люди</b></div>
-    <span class="track-live"><i></i> AUDIO</span><a class="youtube-music-link" href="https://music.youtube.com/channel/UCc3FpO3yo3BMggQkm03ZvCA?si=P23c720g2fr0Ec8v&amp;drli=1" target="_blank" rel="noopener noreferrer" aria-label="Открыть на YouTube Music" title="Открыть на YouTube Music"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ff0033"/><path d="M10 7.8v8.4l7-4.2z" fill="#fff"/></svg><span>Открыть на YouTube Music</span></a>
+    <span class="track-live"><i></i> AUDIO</span><a class="youtube-music-link" id="youtubeMusicLink" href="https://music.youtube.com/channel/UCc3FpO3yo3BMggQkm03ZvCA?si=P23c720g2fr0Ec8v&amp;drli=1" target="_blank" rel="noopener noreferrer" aria-label="Открыть на YouTube Music" title="Открыть на YouTube Music"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ff0033"/><path d="M10 7.8v8.4l7-4.2z" fill="#fff"/></svg><span>Открыть на YouTube Music</span></a>
   </div>
   <div class="track-controls">
     <button class="track-skip" id="trackPrev" type="button" aria-label="Предыдущая песня"><i data-lucide="skip-back"></i></button>
@@ -72,6 +72,10 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+const youtubeMusicWebUrl='https://music.youtube.com/channel/UCc3FpO3yo3BMggQkm03ZvCA?si=P23c720g2fr0Ec8v&drli=1';
+const youtubeMusicIntentUrl='intent://music.youtube.com/channel/UCc3FpO3yo3BMggQkm03ZvCA?si=P23c720g2fr0Ec8v&drli=1#Intent;scheme=https;package=com.google.android.apps.youtube.music;S.browser_fallback_url='+encodeURIComponent(youtubeMusicWebUrl)+';end';
+const youtubeMusicLink=document.getElementById('youtubeMusicLink');
+if(youtubeMusicLink&&/Android/i.test(navigator.userAgent)){youtubeMusicLink.href=youtubeMusicIntentUrl;youtubeMusicLink.removeAttribute('target');}
 const exercises=[
 {title:"Сильные люди",type:"Stretching",difficulty:"2",total:"—",remaining:0,desc:"Begin in a kneeling position, hands on thighs and toes curled underneath the buttocks.",actions:"Move forward on the knees bringing the forearms to the floor, hands close together. Lift the legs and take a controlled breath.",img:"https://raw.githubusercontent.com/Romanbali/ai-design-toolkit/main/assets/images%20(1).jpeg"},
 {title:"Jumping on ball",type:"Balance",difficulty:"3",total:"60 sec",remaining:60,desc:"Sit tall on the exercise ball with both feet planted firmly on the floor.",actions:"Engage your core and make small controlled bounces while keeping your balance.",img:"https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=1400&q=85"},
