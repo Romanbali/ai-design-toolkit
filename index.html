@@ -36,7 +36,7 @@ function addCalendarDays(direction){
   date.setDate(date.getDate()+1);
   for(let i=0;i<count;i++){fragment.appendChild(makeCalendarDay(date));date.setDate(date.getDate()+1);}
   calendarDays.appendChild(fragment);
-  while(calendarDays.children.length>28)calendarDays.firstElementChild.remove();
+  if(calendarDays.children.length>28){let removedWidth=0;for(let i=0;i<count;i++){removedWidth+=calendarDays.firstElementChild.getBoundingClientRect().width;calendarDays.firstElementChild.remove();}calendarViewport.scrollLeft=Math.max(0,calendarViewport.scrollLeft-removedWidth);}
  }else{
   const first=calendarDays.firstElementChild;if(!first)return;
   let date=new Date(first.dataset.date+'T00:00:00');date.setDate(date.getDate()-count);
