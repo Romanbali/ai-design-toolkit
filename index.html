@@ -100,7 +100,7 @@ function renderFavourites(){
 }
 function syncHeart(){const saved=favouriteTracks.has(trackIndex);$('heart').classList.toggle('off',!saved);$('heart').setAttribute('aria-label',saved?'Убрать из избранного':'Добавить в избранное');}
 function selectExercise(i){current=i;const e=exercises[i];$('heroTitle').textContent='Сильные люди';$('heroPhoto').src=e.img;syncHeart();renderFavourites();}
-document.querySelectorAll('.day').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.day').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectExercise(0);toast('Day '+b.dataset.day+' selected')}));
+document.querySelectorAll('.day').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.day').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectExercise(0);toast(b.textContent.trim()+' выбрано')}));
 $('heart').addEventListener('click',()=>{if(favouriteTracks.has(trackIndex)){favouriteTracks.delete(trackIndex);toast('Убрано из избранного')}else{favouriteTracks.add(trackIndex);toast('Добавлено в избранное')}syncHeart();renderFavourites();renderPlaylist();});
 const music=$('siteMusic');
 const songUrl=music.src;
