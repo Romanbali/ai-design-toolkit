@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f9fc"><title>Календарь — FitFlow</title>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{--ink:#20222b;--muted:#9296a4;--line:#edf0f5;--orange:#f16b3e;--canvas:#f8f9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}.page{min-height:100vh;max-width:1600px;margin:auto;background:#fff}.top{height:76px;padding:0 28px;display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--line)}.back{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:650}.back svg{width:20px}.brand{font-size:14px;color:var(--muted);margin-left:8px}.content{padding:28px 30px}.heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.heading h1{font-size:26px;margin:0;text-transform:capitalize}.actions{display:flex;gap:8px;align-items:center}.actions button{height:40px;padding:0 13px;border:0;border-radius:11px;background:#f4f5f8;color:#343844;display:flex;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:600}.actions button svg{width:17px}.actions .today{background:#fff0e9;color:#d65e35}.week-label{font-size:13px;color:var(--muted);margin:0 0 12px}.calendar-shell{border:1px solid var(--line);border-radius:18px;overflow:hidden}.week-scroll{overflow:auto;max-width:100%;overscroll-behavior-x:contain}.week{min-width:850px;display:grid;grid-template-columns:68px repeat(7,minmax(105px,1fr))}.week-head{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line);min-height:76px;padding:12px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.week-head.time-head{align-items:flex-start;padding-left:14px;color:var(--muted);font-size:11px}.weekday{font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:650}.date{font-size:21px;font-weight:700}.week-head.today .date,.week-head.selected .date{color:#2456b7}.week-head.today,.week-head.selected{background:#f0f4ff}.time-cell{height:72px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 10px;color:#a0a4af;font-size:11px}.day-cell{height:72px;position:relative;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(to bottom,transparent 71px,#f0f1f4 71px);cursor:pointer}.day-cell.selected{background-color:#f8faff;box-shadow:inset 0 0 0 1px #dbe5ff}.empty-note{padding:26px 18px;text-align:center;color:var(--muted);font-size:13px}.empty-note strong{display:block;color:#555b68;font-size:14px;margin-bottom:5px}.footer-note{margin-top:14px;color:#a0a4af;font-size:12px}.mobile-hint{display:none}
+@media(max-width:700px){.top{height:62px;padding:0 16px}.brand{display:none}.content{padding:20px 14px}.heading{align-items:flex-start;flex-direction:column;margin-bottom:16px}.heading h1{font-size:22px}.actions{width:100%;justify-content:space-between}.week{min-width:840px}.calendar-shell{border-radius:13px}.mobile-hint{display:block;font-size:11px;color:var(--muted);margin:0 0 9px}.footer-note{line-height:1.5}}
+</style></head>
+<body><main class="page">
+<header class="top"><a class="back" href="index.html"><i data-lucide="arrow-left"></i><span>FitFlow</span></a><span class="brand">Ваше расписание</span></header>
+<section class="content">
+<div class="heading"><h1 id="monthTitle">Календарь</h1><div class="actions"><button id="prevWeek" aria-label="Предыдущая неделя"><i data-lucide="chevron-left"></i></button><button class="today" id="goToday">Сегодня</button><button id="nextWeek" aria-label="Следующая неделя"><i data-lucide="chevron-right"></i></button></div></div>
+<p class="week-label" id="weekLabel"></p><p class="mobile-hint">Проведите влево или вправо, чтобы увидеть все дни недели</p>
+<div class="calendar-shell"><div class="week-scroll" id="weekScroll"><div class="week" id="weekGrid"></div></div><div class="empty-note"><strong>Пока нет запланированных событий</strong>Здесь будут отображаться тренировки, занятия и другие планы</div></div>
+<p class="footer-note">Показана текущая неделя. Используйте стрелки, чтобы перейти к предыдущим или следующим неделям.</p>
+</section></main>
+<script>
+if(window.lucide)lucide.createIcons();
+const grid=document.getElementById('weekGrid'),title=document.getElementById('monthTitle'),label=document.getElementById('weekLabel');
+const today=new Date();today.setHours(0,0,0,0);let weekStart=mondayOf(today),selected=new Date(today);
+function mondayOf(d){const x=new Date(d);x.setDate(x.getDate()-(x.getDay()+6)%7);x.setHours(0,0,0,0);return x}
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
+function key(d){return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()}
+function fmt(d,opt){return new Intl.DateTimeFormat('ru-RU',opt).format(d)}
+function render(){grid.innerHTML='';const sunday=addDays(weekStart,6);title.textContent=fmt(weekStart,{month:'long',year:'numeric'})+(weekStart.getMonth()!==sunday.getMonth()?' — '+fmt(sunday,{month:'long',year:'numeric'}):'');label.textContent=fmt(weekStart,{day:'numeric',month:'long'})+' — '+fmt(sunday,{day:'numeric',month:'long',year:'numeric'});
+const corner=document.createElement('div');corner.className='week-head time-head';corner.textContent='ВРЕМЯ';grid.appendChild(corner);
+for(let i=0;i<7;i++){const d=addDays(weekStart,i),h=document.createElement('div');h.className='week-head'+(key(d)===key(today)?' today':'')+(key(d)===key(selected)?' selected':'');h.innerHTML='<span class="weekday">'+fmt(d,{weekday:'short'})+'</span><span class="date">'+d.getDate()+'</span>';grid.appendChild(h)}
+for(let hour=7;hour<=22;hour++){const t=document.createElement('div');t.className='time-cell';t.textContent=String(hour).padStart(2,'0')+':00';grid.appendChild(t);for(let i=0;i<7;i++){const d=addDays(weekStart,i),c=document.createElement('div');c.className='day-cell'+(key(d)===key(selected)?' selected':'');c.setAttribute('aria-label',fmt(d,{weekday:'long',day:'numeric',month:'long'})+', '+hour+':00');c.addEventListener('click',()=>{selected=new Date(d);renderSelection()});grid.appendChild(c)}}}
+function renderSelection(){grid.querySelectorAll('.day-cell').forEach((c,i)=>c.classList.toggle('selected',key(addDays(weekStart,i%7))===key(selected)));grid.querySelectorAll('.week-head:not(.time-head)').forEach((h,i)=>h.classList.toggle('selected',key(addDays(weekStart,i))===key(selected)))}
+function move(n){weekStart=addDays(weekStart,n*7);selected=new Date(weekStart);render()}
+document.getElementById('prevWeek').addEventListener('click',()=>move(-1));document.getElementById('nextWeek').addEventListener('click',()=>move(1));document.getElementById('goToday').addEventListener('click',()=>{weekStart=mondayOf(today);selected=new Date(today);render()});
+render();
+</script></body></html>
