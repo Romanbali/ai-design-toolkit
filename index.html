@@ -2,77 +2,101 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f3f4f8">
-<title>Лига — закрытый клуб</title>
+<meta name="theme-color" content="#dfe1ef">
+<title>Лига Сильных Людей — личное пространство</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f1f2f7;--white:#fff;--ink:#202331;--muted:#85899a;--line:#eceef3;--purple:#eee8fa;--blue:#e2f0f3;--green:#e9f1e5;--pink:#f8e9ee;--accent:#df704b;--nav:#252735;--shadow:0 8px 30px #24283a08}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}
-.layout{max-width:1440px;min-height:100vh;margin:auto;display:grid;grid-template-columns:228px minmax(0,1fr);background:#f7f8fb}
-.sidebar{height:100vh;position:sticky;top:0;background:#fff;border-right:1px solid var(--line);padding:25px 15px;display:flex;flex-direction:column}
-.brand{display:flex;align-items:center;gap:11px;padding:0 10px 32px}.brand-icon{height:37px;width:37px;background:var(--nav);color:#fff;border-radius:12px;display:grid;place-items:center;font-size:18px;font-weight:800}.brand b{font-size:12px;letter-spacing:.02em}.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:.12em;margin-top:3px}
-.nav-label{font-size:9px;letter-spacing:.12em;color:#a1a4b0;font-weight:700;padding:12px 12px 8px;text-transform:uppercase}.nav{display:grid;gap:4px}.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:9px;background:transparent;color:#777c8d;text-align:left;font-size:12px;font-weight:600}.nav button:hover{background:#f6f6f9}.nav button.active{background:#f0edf8;color:#29283a}.nav .ico{width:19px;text-align:center;font-size:16px;color:#9699a7}.nav button.active .ico{color:#8166b6}
-.account{margin-top:auto;border-top:1px solid var(--line);padding:17px 8px 0;display:flex;gap:10px;align-items:center}.avatar{width:34px;height:34px;border-radius:50%;background:#e7e0f3;color:#655183;display:grid;place-items:center;font-weight:700}.account b{font-size:11px;display:block}.account small{font-size:10px;color:var(--muted)}
-main{min-width:0}.topbar{height:67px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.breadcrumbs{font-size:11px;color:var(--muted)}.breadcrumbs b{color:var(--ink)}.top-right{display:flex;align-items:center;gap:14px}.status{font-size:10px;color:#78836e;background:#edf3e9;border-radius:20px;padding:7px 11px}.menu-toggle{display:none;border:0;background:none;font-size:22px;color:var(--ink)}
-.content{max-width:1200px;margin:auto;padding:32px 34px 60px}.page{display:none}.page.active{display:block}.intro{margin-bottom:24px}.eyebrow{font-size:10px;color:#8d7bab;letter-spacing:.12em;font-weight:700;text-transform:uppercase}.intro h1{font-size:27px;letter-spacing:-.8px;margin:7px 0 5px}.intro p{font-size:12px;color:var(--muted);margin:0}
-.welcome{background:var(--blue);border-radius:17px;padding:25px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px;margin-bottom:22px}.welcome-copy{max-width:510px}.welcome h2{font-size:22px;line-height:1.25;letter-spacing:-.5px;margin:0 0 8px}.welcome p{font-size:12px;color:#627b82;line-height:1.7;margin:0}.welcome-art{height:92px;width:92px;border-radius:50%;border:1px solid #ffffffb5;display:grid;place-items:center;color:#6f9298;font-size:11px;text-align:center;font-weight:700;flex:none}
-.columns{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.8fr);gap:18px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px;box-shadow:var(--shadow)}.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.panel-title h3{font-size:13px;margin:0}.panel-title span{font-size:10px;color:var(--muted)}
-.empty-state{border:1px dashed #dfe1e9;border-radius:11px;padding:24px 17px;text-align:center;background:#fcfcfd}.empty-icon{width:39px;height:39px;border-radius:12px;background:#f1edf8;color:#826ca8;display:grid;place-items:center;margin:0 auto 11px;font-size:17px}.empty-state b{font-size:12px;display:block}.empty-state p{max-width:330px;margin:5px auto 0;color:var(--muted);font-size:11px;line-height:1.6}
-.quick-links{display:grid;gap:9px}.quick-link{display:flex;align-items:center;gap:11px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff}.quick-link:hover{background:#fafafd}.quick-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:15px;flex:none}.quick-link b{font-size:11px;display:block}.quick-link small{font-size:10px;color:var(--muted)}.quick-link em{margin-left:auto;color:#a0a3ae;font-style:normal;font-size:17px}
-.section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.course{display:flex;gap:14px;align-items:center;padding:15px;background:#fff;border:1px solid var(--line);border-radius:12px}.course-icon{height:48px;width:58px;border-radius:10px;display:grid;place-items:center;font-size:20px;flex:none}.course b{font-size:12px;display:block}.course p{font-size:10px;color:var(--muted);margin:4px 0 0}.placeholder-tag{font-size:9px;color:#8c7eaa;background:#f2eef8;border-radius:20px;padding:4px 7px;white-space:nowrap}
-.page-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}.page-panel h2{font-size:16px;margin:0 0 6px}.page-panel>p{font-size:12px;color:var(--muted);margin:0 0 18px}.wide-empty{min-height:220px;display:grid;place-items:center}
-footer{border-top:1px solid var(--line);padding:19px 34px;color:#9a9daa;font-size:10px}
-@media(max-width:850px){.layout{grid-template-columns:190px 1fr}.sidebar{padding:20px 10px}.content{padding:25px 22px}.topbar{padding:0 22px}.columns{grid-template-columns:1fr}}
-@media(max-width:620px){.layout{display:block}.sidebar{position:fixed;z-index:10;left:0;top:0;width:245px;transform:translateX(-105%);transition:transform .2s;box-shadow:15px 0 45px #2223}.sidebar.open{transform:translateX(0)}.topbar{height:58px;padding:0 16px}.menu-toggle{display:block}.breadcrumbs{margin-right:auto;margin-left:12px}.status{display:none}.content{padding:24px 15px 45px}.intro h1{font-size:23px}.welcome{padding:20px;align-items:flex-start}.welcome h2{font-size:18px}.welcome-art{width:65px;height:65px;font-size:9px}.columns{grid-template-columns:1fr}.section-grid{grid-template-columns:1fr}.panel{padding:15px}footer{padding:18px 15px}}
+:root{--ink:#252735;--muted:#8b8e9b;--line:#edf0f4;--lav:#f4e8fc;--blue:#dceef3;--green:#e7f2e8;--yellow:#fff2cf;--pink:#f9e6ef;--orange:#ec704c}
+*{box-sizing:border-box}body{margin:0;background:#dfe1ef;color:var(--ink);font-family:'DM Sans',Arial,sans-serif;font-size:14px}
+button{font:inherit;cursor:pointer}a{text-decoration:none;color:inherit}
+.frame{width:min(1440px,calc(100% - 64px));min-height:calc(100vh - 80px);margin:40px auto;background:#f7f8fb;border-radius:30px;box-shadow:0 20px 60px #43465b10;overflow:hidden;display:grid;grid-template-columns:78px minmax(0,1fr)}
+.rail{background:#fff;border-right:1px solid var(--line);display:flex;align-items:center;flex-direction:column;padding:27px 0 22px;gap:17px}.mark{width:37px;height:37px;border-radius:12px;background:#262938;color:white;display:grid;place-items:center;font-weight:800;font-size:17px;margin-bottom:25px}.rail-btn{width:40px;height:40px;border:0;border-radius:50%;display:grid;place-items:center;color:#989baa;background:transparent}.rail-btn.active{background:var(--orange);color:#fff}.rail-spacer{flex:1}
+.workspace{min-width:0}.top{height:82px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 30px;gap:30px}.tabs{display:flex;gap:32px;align-items:center;flex:1;overflow:auto;white-space:nowrap}.tab{border:0;background:none;color:#a2a5b1;font-size:14px;padding:10px 0}.tab.active{color:#252735;font-weight:700}.tab.active:before{content:'•';color:var(--orange);font-size:20px;margin-right:9px}.search{width:225px;position:relative;flex:none}.search input{width:100%;border:0;background:#f3f4f8;border-radius:11px;padding:12px 12px 12px 36px;font-size:12px;outline:none}.search svg{position:absolute;left:12px;top:11px;width:15px;color:#9a9daa}
+.content{padding:25px 30px 30px}.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(265px,.85fr);gap:20px}.left,.right{min-width:0}.feature{background:var(--blue);height:340px;border-radius:22px;position:relative;overflow:hidden;padding:25px 28px;display:flex;flex-direction:column}.feature:after{content:'ЛИГА';position:absolute;right:-6px;bottom:-37px;font-size:128px;font-weight:800;letter-spacing:-12px;color:#ffffff45;pointer-events:none}.feature-top{position:relative;z-index:1}.feature-top b{font-size:17px}.feature-top p{font-size:12px;color:#7d929a;margin:4px 0}.feature-center{position:absolute;inset:0;display:grid;place-items:center}.play{height:66px;width:66px;border:5px solid #ffffffb8;border-radius:50%;background:#fff;color:#252735;display:grid;place-items:center;box-shadow:0 4px 18px #33424a20}.feature-bottom{position:absolute;bottom:21px;left:28px;z-index:1;font-size:10px;color:#718992;letter-spacing:.1em;font-weight:700}.feature-heart{position:absolute;right:24px;top:22px;border:0;border-radius:10px;width:40px;height:40px;background:#ed6070;color:#fff;display:grid;place-items:center;z-index:2}.feature-heart.saved{background:#df5364}.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:15px 12px 20px;background:#fff;border-radius:0 0 20px 20px}.fact{display:flex;align-items:center;gap:9px;min-width:0}.fact-icon{width:36px;height:36px;flex:none;border-radius:12px;display:grid;place-items:center}.fact b{display:block;font-size:11px;white-space:nowrap}.fact small{display:block;color:#9a9daa;font-size:9px;text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
+.description{background:#fff;border-radius:19px;padding:21px 24px;margin-top:17px}.description h3,.panel h3{font-size:11px;font-weight:800;letter-spacing:.1em;margin:0 0 16px}.desc-row{display:flex;gap:12px;margin:12px 0}.desc-num{height:25px;width:25px;border-radius:50%;background:#292d3c;color:white;display:grid;place-items:center;font-size:10px;flex:none}.desc-row b{font-size:11px}.desc-row p{font-size:10px;color:#888d9b;line-height:1.6;margin:4px 0 0}
+.panel{background:#fff;border-radius:20px;padding:19px;margin-bottom:15px}.panel h3{margin-bottom:15px}.lesson-list{display:grid;gap:10px}.lesson{display:flex;align-items:center;gap:11px;padding:7px;border-radius:12px;border:0;background:#fff;text-align:left;width:100%;transition:background .15s}.lesson:hover,.lesson.selected{background:#f7f7fb}.lesson-thumb{width:76px;height:61px;border-radius:12px;flex:none;display:grid;place-items:center;color:#5d6e7a}.lesson-thumb svg{width:22px}.lesson-copy{min-width:0;flex:1}.lesson-copy b{display:block;font-size:10px;line-height:1.35}.lesson-copy small{display:block;color:#9a9daa;font-size:9px;margin-top:5px}.lesson-state{font-size:14px;color:#78b77a;flex:none}
+.member{background:var(--lav);border-radius:20px;padding:21px}.member-top{display:flex;justify-content:space-between;align-items:center}.member-level{display:flex;gap:10px;align-items:center}.level-icon{width:40px;height:40px;border-radius:50%;background:#fff9;display:grid;place-items:center;font-size:18px}.member b{font-size:12px}.member small{display:block;color:#8c7a9a;font-size:9px;margin-top:3px}.member-count{text-align:right}.member-count b{font-size:18px}.member h4{font-size:9px;letter-spacing:.1em;margin:22px 0 10px}.avatars{display:flex;align-items:center}.friend{width:31px;height:31px;border:2px solid var(--lav);border-radius:50%;margin-right:-7px;background:#fff;display:grid;place-items:center;font-size:13px}.more{margin-left:15px;font-size:10px;color:#84728f}.member-action{margin-left:auto;width:36px;height:36px;border:0;border-radius:50%;background:var(--orange);color:white;display:grid;place-items:center}
+.mobile-menu{display:none}
+@media(max-width:900px){.frame{width:calc(100% - 28px);margin:14px auto;grid-template-columns:60px minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr) 270px}.top{padding:0 20px;gap:18px}.content{padding:20px}.feature{height:300px}.facts{grid-template-columns:repeat(2,1fr);row-gap:13px}}
+@media(max-width:680px){body{background:#f7f8fb}.frame{width:100%;margin:0;min-height:100vh;border-radius:0;display:block}.rail{display:none}.top{height:auto;min-height:68px;display:block;padding:12px 15px}.tabs{gap:22px;padding-bottom:11px}.tab{font-size:12px}.search{width:100%}.content{padding:17px 14px 28px}.grid{grid-template-columns:1fr;gap:15px}.feature{height:260px;padding:19px}.feature:after{font-size:90px}.feature-bottom{left:19px}.feature-heart{right:15px;top:15px}.facts{padding:13px 8px;gap:12px 5px}.fact{gap:7px}.fact-icon{height:31px;width:31px}.fact b{font-size:10px}.fact small{font-size:8px}.right{display:grid;grid-template-columns:1fr}.panel{padding:16px}.lesson-thumb{width:67px;height:53px}.description{padding:18px}.mobile-menu{display:inline-grid}}
 </style>
 </head>
 <body>
-<div class="layout">
-<aside class="sidebar" id="sidebar">
-<a class="brand" href="#" data-page="home"><span class="brand-icon">Л</span><span><b>ЛИГА СИЛЬНЫХ ЛЮДЕЙ</b><small>ЗАКРЫТЫЙ КЛУБ</small></span></a>
-<div class="nav-label">Клуб</div>
-<nav class="nav" aria-label="Основная навигация">
-<button class="active" data-page="home"><span class="ico">⌂</span>Главная</button>
-<button data-page="learning"><span class="ico">▤</span>Обучение</button>
-<button data-page="live"><span class="ico">◷</span>Эфиры</button>
-<button data-page="library"><span class="ico">▥</span>Библиотека</button>
-<button data-page="community"><span class="ico">◎</span>Сообщество</button>
-</nav>
-<div class="nav-label">Личное</div>
-<nav class="nav"><button data-page="profile"><span class="ico">♙</span>Мой профиль</button></nav>
-<div class="account"><span class="avatar">У</span><span><b>Участник клуба</b><small>Демо-профиль</small></span></div>
+<div class="frame">
+<aside class="rail" aria-label="Быстрые разделы">
+<div class="mark">Л</div>
+<button class="rail-btn active" data-tab="overview" aria-label="Обзор"><i data-lucide="layout-dashboard"></i></button>
+<button class="rail-btn" data-tab="learning" aria-label="Обучение"><i data-lucide="book-open"></i></button>
+<button class="rail-btn" data-tab="events" aria-label="Эфиры"><i data-lucide="calendar-days"></i></button>
+<button class="rail-btn" data-tab="community" aria-label="Сообщество"><i data-lucide="users"></i></button>
+<button class="rail-btn" data-tab="profile" aria-label="Профиль"><i data-lucide="user-round"></i></button>
+<div class="rail-spacer"></div><button class="rail-btn" data-tab="help" aria-label="Помощь"><i data-lucide="circle-help"></i></button>
 </aside>
-<main>
-<header class="topbar"><button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button><div class="breadcrumbs">Лига <span> / </span> <b id="crumb">Главная</b></div><div class="top-right"><span class="status">Демо-версия платформы</span></div></header>
-<div class="content">
-<section class="page active" id="page-home">
-<div class="intro"><div class="eyebrow">ВАШЕ ПРОСТРАНСТВО В КЛУБЕ</div><h1>Добро пожаловать</h1><p>Здесь собраны обучение, встречи и материалы Лиги.</p></div>
-<div class="welcome"><div class="welcome-copy"><div class="eyebrow">ЛИГА СИЛЬНЫХ ЛЮДЕЙ</div><h2>Рады видеть вас в клубе.</h2><p>Выберите нужный раздел в меню. Материалы и расписание будут появляться здесь по мере наполнения платформы.</p></div><div class="welcome-art">РАСТЁМ<br>ВМЕСТЕ</div></div>
-<div class="columns">
-<section class="panel"><div class="panel-title"><h3>Продолжить обучение</h3><span>МОИ МАТЕРИАЛЫ</span></div><div class="empty-state"><div class="empty-icon">▤</div><b>Пока здесь пусто</b><p>Когда команда добавит курсы и уроки, они появятся в этом разделе.</p></div></section>
-<div style="display:grid;gap:14px;align-content:start">
-<section class="panel"><div class="panel-title"><h3>Ближайшие эфиры</h3><span>РАСПИСАНИЕ</span></div><div class="empty-state"><div class="empty-icon">◷</div><b>События появятся здесь</b><p>Актуальные встречи и ссылки на подключение будут собраны в одном месте.</p></div></section>
-<section class="panel"><div class="panel-title"><h3>Быстрый переход</h3></div><div class="quick-links">
-<a class="quick-link" href="#" data-go="learning"><span class="quick-icon" style="background:#eee8fa">▤</span><span><b>Обучение</b><small>Курсы и уроки</small></span><em>›</em></a>
-<a class="quick-link" href="#" data-go="library"><span class="quick-icon" style="background:#e2f0f3">▥</span><span><b>Библиотека</b><small>Материалы клуба</small></span><em>›</em></a>
-<a class="quick-link" href="#" data-go="community"><span class="quick-icon" style="background:#e9f1e5">◎</span><span><b>Сообщество</b><small>Общение участников</small></span><em>›</em></a>
-</div></section></div></div>
+<div class="workspace">
+<header class="top">
+<nav class="tabs" aria-label="Разделы платформы">
+<button class="tab active" data-tab="overview">Обзор</button>
+<button class="tab" data-tab="learning">Обучение</button>
+<button class="tab" data-tab="events">Эфиры</button>
+<button class="tab" data-tab="library">Библиотека</button>
+</nav>
+<label class="search"><i data-lucide="search"></i><input id="search" type="search" placeholder="Найти материал..." aria-label="Найти материал"></label>
+</header>
+<main class="content">
+<div class="grid">
+<div class="left">
+<section class="feature" id="feature">
+<div class="feature-top"><b id="featureTitle">Материал 1/5</b><p id="featureSubtitle">Быстрый старт · знакомство с клубом</p></div>
+<button class="feature-heart" id="favorite" aria-label="Добавить в избранное"><i data-lucide="heart" fill="currentColor"></i></button>
+<div class="feature-center"><button class="play" id="play" aria-label="Открыть материал"><i data-lucide="play" fill="currentColor"></i></button></div>
+<div class="feature-bottom" id="featureType">ВВОДНЫЙ МАТЕРИАЛ · ЛИГА СИЛЬНЫХ ЛЮДЕЙ</div>
 </section>
-<section class="page" id="page-learning"><div class="intro"><div class="eyebrow">ЗНАНИЯ И ПРАКТИКА</div><h1>Обучение</h1><p>Курсы, программы и уроки клуба.</p></div><div class="page-panel"><div class="wide-empty"><div class="empty-state"><div class="empty-icon">▤</div><b>Раздел готов к наполнению</b><p>Здесь будут опубликованы курсы, уроки и обучающие программы. Пока материалы не добавлены.</p></div></div></div></section>
-<section class="page" id="page-live"><div class="intro"><div class="eyebrow">ВСТРЕЧИ И ТРАНСЛЯЦИИ</div><h1>Эфиры</h1><p>Расписание предстоящих встреч и записи прошедших эфиров.</p></div><div class="page-panel"><div class="wide-empty"><div class="empty-state"><div class="empty-icon">◷</div><b>Расписание пока не опубликовано</b><p>Когда команда добавит события, здесь появятся даты, описание и ссылки для участия. Записи прошедших эфиров будут доступны здесь же.</p></div></div></div></section>
-<section class="page" id="page-library"><div class="intro"><div class="eyebrow">ВСЁ ПОЛЕЗНОЕ В ОДНОМ МЕСТЕ</div><h1>Библиотека</h1><p>Гайды, записи, документы и дополнительные материалы.</p></div><div class="page-panel"><div class="wide-empty"><div class="empty-state"><div class="empty-icon">▥</div><b>Библиотека скоро откроется</b><p>Здесь будет общая база материалов клуба с понятными названиями и категориями.</p></div></div></div></section>
-<section class="page" id="page-community"><div class="intro"><div class="eyebrow">ЛЮДИ И ВЗАИМОДЕЙСТВИЕ</div><h1>Сообщество</h1><p>Пространство для общения и знакомств участников Лиги.</p></div><div class="page-panel"><div class="wide-empty"><div class="empty-state"><div class="empty-icon">◎</div><b>Сообщество готовится к запуску</b><p>Здесь появятся возможности знакомиться, общаться и находить единомышленников.</p></div></div></div></section>
-<section class="page" id="page-profile"><div class="intro"><div class="eyebrow">ВАШ АККАУНТ</div><h1>Мой профиль</h1><p>Личные данные и настройки участника.</p></div><div class="page-panel"><div class="wide-empty"><div class="empty-state"><div class="empty-icon">♙</div><b>Профиль участника</b><p>После подключения регистрации здесь будут отображаться данные аккаунта и настройки доступа.</p></div></div></div></section>
+<div class="facts">
+<div class="fact"><span class="fact-icon" style="background:var(--yellow);color:#bd9950"><i data-lucide="book-open"></i></span><span><b id="factKind">Знакомство</b><small>РАЗДЕЛ</small></span></div>
+<div class="fact"><span class="fact-icon" style="background:var(--lav);color:#9475b9"><i data-lucide="signal"></i></span><span><b>Для всех</b><small>УРОВЕНЬ</small></span></div>
+<div class="fact"><span class="fact-icon" style="background:var(--green);color:#75a17a"><i data-lucide="clock-3"></i></span><span><b>По желанию</b><small>ВРЕМЯ</small></span></div>
+<div class="fact"><span class="fact-icon" style="background:var(--pink);color:#bd79a0"><i data-lucide="lock-open"></i></span><span><b>Участникам</b><small>ДОСТУП</small></span></div>
 </div>
-<footer>Лига Сильных Людей · Демонстрационная версия платформы</footer>
+<section class="description"><h3>О РАЗДЕЛЕ</h3>
+<div class="desc-row"><span class="desc-num">1</span><div><b>Что здесь находится</b><p id="descriptionText">Короткое знакомство с клубом, его возможностями и принципами. Здесь участник поймёт, с чего начать и куда двигаться дальше.</p></div></div>
+<div class="desc-row"><span class="desc-num">2</span><div><b>Как пользоваться материалами</b><p>Выберите нужный пункт в списке справа. Описание, видео и дополнительные файлы появятся здесь после наполнения платформы.</p></div></div>
+</section>
+</div>
+<aside class="right">
+<section class="panel"><h3>СОДЕРЖАНИЕ</h3><div class="lesson-list" id="lessonList">
+<button class="lesson selected" data-index="0"><span class="lesson-thumb" style="background:#dceef3"><i data-lucide="compass"></i></span><span class="lesson-copy"><b>Быстрый старт</b><small>Знакомство · 5 материалов</small></span><span class="lesson-state">◔</span></button>
+<button class="lesson" data-index="1"><span class="lesson-thumb" style="background:#eee2f7"><i data-lucide="graduation-cap"></i></span><span class="lesson-copy"><b>Обучение</b><small>Курсы и уроки</small></span><span class="lesson-state">○</span></button>
+<button class="lesson" data-index="2"><span class="lesson-thumb" style="background:#dff0e5"><i data-lucide="calendar-days"></i></span><span class="lesson-copy"><b>Эфиры и встречи</b><small>Расписание и записи</small></span><span class="lesson-state">○</span></button>
+<button class="lesson" data-index="3"><span class="lesson-thumb" style="background:#f9e3eb"><i data-lucide="library"></i></span><span class="lesson-copy"><b>Библиотека Лиги</b><small>Гайды и материалы</small></span><span class="lesson-state">○</span></button>
+</div></section>
+<section class="member"><div class="member-top"><div class="member-level"><span class="level-icon">✦</span><span><b>УЧАСТНИК КЛУБА</b><small>ВАШ ПРОФИЛЬ</small></span></div><div class="member-count"><b>—</b><small>СТАТУС</small></div></div><h4>МОИ РАЗДЕЛЫ</h4><div class="avatars"><span class="friend">📘</span><span class="friend">🎥</span><span class="friend">📚</span><span class="friend">◎</span><span class="more">4 раздела</span><button class="member-action" data-tab="profile" aria-label="Открыть профиль"><i data-lucide="arrow-up-right"></i></button></div></section>
+<section class="panel"><h3>НУЖНА ПОМОЩЬ?</h3><div style="font-size:11px;color:#85899a;line-height:1.65">Если не нашли нужное или возник вопрос по доступу, обратитесь к команде клуба.</div><button id="helpBtn" style="margin-top:12px;border:0;border-radius:8px;background:#f2eef8;color:#75618f;padding:9px 12px;font-size:10px;font-weight:700">Связаться с поддержкой</button></section>
+</aside>
+</div>
 </main>
 </div>
+</div>
 <script>
-const pages=['home','learning','live','library','community','profile'],names={home:'Главная',learning:'Обучение',live:'Эфиры',library:'Библиотека',community:'Сообщество',profile:'Мой профиль'};
-function showPage(name){if(!pages.includes(name))return;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('crumb').textContent=names[name];document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'','#'+name)}
-document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();showPage(b.dataset.go)}));
-document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
-const initial=location.hash.slice(1);if(pages.includes(initial))showPage(initial);
+const content={
+overview:{title:'Материал 1/5',subtitle:'Быстрый старт · знакомство с клубом',kind:'Знакомство',type:'ВВОДНЫЙ МАТЕРИАЛ · ЛИГА СИЛЬНЫХ ЛЮДЕЙ',description:'Короткое знакомство с клубом, его возможностями и принципами. Здесь участник поймёт, с чего начать и куда двигаться дальше.'},
+learning:{title:'Обучение',subtitle:'Курсы · уроки · практические материалы',kind:'Обучение',type:'ОБУЧАЮЩИЕ МАТЕРИАЛЫ КЛУБА',description:'В этом разделе будут собраны учебные программы, уроки и практические задания. Материалы добавим позже.'},
+events:{title:'Эфиры и встречи',subtitle:'Расписание · трансляции · записи',kind:'События',type:'ВСТРЕЧИ И ЭФИРЫ ЛИГИ',description:'Здесь появится календарь встреч, ссылки для подключения и записи прошедших эфиров.'},
+library:{title:'Библиотека Лиги',subtitle:'Гайды · документы · полезные материалы',kind:'Библиотека',type:'БАЗА ЗНАНИЙ КЛУБА',description:'Подборки и дополнительные материалы клуба будут собраны здесь и разложены по понятным категориям.'},
+community:{title:'Сообщество',subtitle:'Участники · общение · знакомства',kind:'Сообщество',type:'ЛЮДИ ЛИГИ',description:'Пространство для общения участников, обмена опытом и поиска единомышленников.'},
+profile:{title:'Мой профиль',subtitle:'Личные данные · доступ к клубу',kind:'Профиль',type:'ЛИЧНЫЙ КАБИНЕТ УЧАСТНИКА',description:'Здесь будут отображаться данные участника и его доступ к разделам клуба.'},
+help:{title:'Поддержка',subtitle:'Помощь участникам клуба',kind:'Поддержка',type:'МЫ ПОМОЖЕМ РАЗОБРАТЬСЯ',description:'Контакты команды и ответы на частые вопросы появятся здесь.'}
+};
+function openTab(key){const d=content[key]||content.overview;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===key));document.getElementById('featureTitle').textContent=d.title;document.getElementById('featureSubtitle').textContent=d.subtitle;document.getElementById('factKind').textContent=d.kind;document.getElementById('featureType').textContent=d.type;document.getElementById('descriptionText').textContent=d.description;document.querySelectorAll('.lesson').forEach((x,i)=>x.classList.toggle('selected',i===({overview:0,learning:1,events:2,library:3}[key]??-1)));document.getElementById('search').value='';document.querySelectorAll('.lesson').forEach(x=>x.style.display='flex')}
+document.querySelectorAll('[data-tab]').forEach(x=>x.addEventListener('click',()=>openTab(x.dataset.tab)));
+document.querySelectorAll('.lesson').forEach(x=>x.addEventListener('click',()=>openTab(['overview','learning','events','library'][Number(x.dataset.index)])));
+document.getElementById('favorite').addEventListener('click',e=>{e.currentTarget.classList.toggle('saved');e.currentTarget.setAttribute('aria-pressed',e.currentTarget.classList.contains('saved')?'true':'false')});
+document.getElementById('play').addEventListener('click',()=>{document.getElementById('featureSubtitle').textContent='Видео и материалы будут добавлены командой клуба'});
+document.getElementById('helpBtn').addEventListener('click',()=>openTab('help'));
+document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLocaleLowerCase('ru');document.querySelectorAll('.lesson').forEach(x=>x.style.display=x.innerText.toLocaleLowerCase('ru').includes(q)?'flex':'none')});
+if(window.lucide)lucide.createIcons();
 </script>
 </body>
 </html>
