@@ -37,7 +37,7 @@
 <div class="exercise-hero">
 <img class="hero-photo" id="heroPhoto" src="https://raw.githubusercontent.com/Romanbali/ai-design-toolkit/main/assets/images%20(1).jpeg" alt="Exercise demonstration">
 <div class="hero-shade"></div>
-<div class="hero-heading"><h1 id="heroTitle">Exercise 1/5</h1><p id="heroSubtitle">Abdominal muscles</p></div>
+<div class="hero-heading"><h1 id="heroTitle">Exercise 1/5</h1><p id="heroSubtitle"></p></div>
 <button class="heart" id="heart" aria-label="Add to favourites"><i data-lucide="heart" fill="currentColor"></i></button>
 <div class="volume" aria-label="Volume control"><input id="volumeSlider" type="range" min="0" max="100" value="65" aria-label="Volume"><i data-lucide="volume-2" aria-hidden="true"></i></div>
 <button class="play" id="play" aria-label="Pause workout"><i data-lucide="pause"></i></button>
@@ -82,7 +82,7 @@ function renderFavourites(){
  list.querySelectorAll('.exercise').forEach(b=>b.addEventListener('click',()=>selectExercise(Number(b.dataset.index))));
 }
 function syncHeart(){const saved=favourites.has(current);$('heart').classList.toggle('off',!saved);$('heart').setAttribute('aria-label',saved?'Remove from favourites':'Add to favourites');}
-function selectExercise(i){current=i;const e=exercises[i];$('heroTitle').textContent='Exercise '+(i+1)+'/5';$('heroSubtitle').textContent=e.title;$('heroPhoto').src=e.img;$('type').textContent=e.type;$('difficulty').textContent=e.difficulty;$('total').textContent=e.total;seconds=e.remaining;$('remaining').textContent=seconds+' sec';$('descTitle').textContent='Start point:';$('descriptionText').textContent=e.desc;$('actionsText').textContent=e.actions;syncHeart();renderFavourites();}
+function selectExercise(i){current=i;const e=exercises[i];$('heroTitle').textContent='Exercise '+(i+1)+'/5';$('heroPhoto').src=e.img;$('type').textContent=e.type;$('difficulty').textContent=e.difficulty;$('total').textContent=e.total;seconds=e.remaining;$('remaining').textContent=seconds+' sec';$('descTitle').textContent='Start point:';$('descriptionText').textContent=e.desc;$('actionsText').textContent=e.actions;syncHeart();renderFavourites();}
 renderFavourites();
 document.querySelectorAll('.day').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.day').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectExercise(0);toast('Day '+b.dataset.day+' selected')}));
 $('heart').addEventListener('click',()=>{if(favourites.has(current)){favourites.delete(current);toast('Removed from favourites')}else{favourites.add(current);toast('Added to favourites')}syncHeart();renderFavourites()});
