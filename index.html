@@ -37,6 +37,21 @@
  .right{display:flex;flex-direction:column;gap:20px}
  .exercise-hero{height:444px;aspect-ratio:auto;min-height:0;max-height:none}
 }
+
+/* Fit the complete desktop dashboard to the phone viewport */
+@media(max-width:1248px){
+ html,body{width:100%;min-width:0;overflow-x:hidden}
+ body{padding:0}
+ .app{
+  width:1248px;
+  min-width:1248px;
+  max-width:1248px;
+  margin:0;
+  zoom:calc(100vw / 1248px);
+  transform:none;
+  transform-origin:top left;
+ }
+}
 </style>
 </head>
 <body>
