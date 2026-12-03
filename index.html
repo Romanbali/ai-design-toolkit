@@ -52,19 +52,43 @@
   transform-origin:top left;
  }
 }
+
+/* Expandable navigation with readable section names */
+.rail{min-width:0;transition:width .22s ease}
+.rail-toggle{width:100%;height:54px;padding:0 26px;margin:0 0 48px;border:0;background:transparent;display:flex;align-items:center;justify-content:space-between;color:var(--ink);cursor:pointer}
+.rail-toggle .logo{margin:0;width:34px;height:34px}
+.rail-toggle>i{width:17px;height:17px;opacity:0;transition:opacity .2s}
+.rail:hover .rail-toggle>i,.menu-expanded .rail-toggle>i{opacity:.55}
+.rail-nav{display:flex;flex-direction:column;gap:10px;width:100%;padding:0 12px}
+.rail-item{display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:0 14px;border:0;border-radius:13px;background:transparent;color:#858b98;text-decoration:none;text-align:left;font:inherit;font-size:14px;white-space:nowrap;cursor:pointer;overflow:hidden}
+.rail-item:hover,.rail-item:focus-visible{background:#fff0e9;color:var(--orange);outline:none}
+.rail-item svg{width:22px;height:22px;flex:0 0 22px}
+.rail-item span{opacity:0;max-width:0;overflow:hidden;transition:opacity .15s ease,max-width .2s ease}
+.app.menu-expanded{grid-template-columns:260px minmax(0,1fr)}
+.menu-expanded .rail{align-items:stretch}
+.menu-expanded .rail-toggle{padding:0 20px}
+.menu-expanded .rail-toggle>i{opacity:.65}
+.menu-expanded .rail-nav{padding:0 14px}
+.menu-expanded .rail-item span{opacity:1;max-width:190px}
+.rail-item[href="#materials"]{scroll-margin-top:20px}
+@media(max-width:1248px){
+ .app.menu-expanded{width:1396px;min-width:1396px;max-width:1396px;zoom:calc(100vw / 1396px)}
+}
+@media(min-width:1249px){
+ .app.menu-expanded{grid-template-columns:260px minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
 <div class="app">
-<aside class="rail">
-<div class="logo">ϟ</div>
-<button class="rail-btn" aria-label="Dashboard" data-toast="Dashboard"><i data-lucide="layout-dashboard"></i></button>
-<a class="rail-btn calendar-rail-link" href="calendar.html" aria-label="Календарь" title="Календарь"><i data-lucide="calendar-days"></i></a>
-<button class="rail-btn active" aria-label="Workout" data-toast="Workout"><i data-lucide="circle-play"></i></button>
-<button class="rail-btn" aria-label="Friends" data-toast="Friends"><i data-lucide="users"></i></button>
-<button class="rail-btn" aria-label="Progress" data-toast="Progress"><i data-lucide="target"></i></button>
-<button class="rail-btn" aria-label="Settings" data-toast="Settings"><i data-lucide="settings"></i></button>
-<button class="rail-btn profile" aria-label="Profile" data-toast="Profile"><i data-lucide="user-round"></i></button>
+<aside class="rail" id="siteRail">
+<button class="rail-toggle" id="railToggle" type="button" aria-label="Развернуть меню" aria-expanded="false"><span class="logo">ϟ</span><i data-lucide="chevrons-right"></i></button>
+<nav class="rail-nav" aria-label="Основное меню">
+<a class="rail-item" href="calendar.html" title="Календарь"><i data-lucide="calendar-days"></i><span>Календарь</span></a>
+<a class="rail-item" href="#materials" title="Курсы / гайды / уроки"><i data-lucide="book-open"></i><span>Курсы / гайды / уроки</span></a>
+<button class="rail-item" type="button" data-toast="Эфиры скоро появятся" title="Эфиры"><i data-lucide="radio"></i><span>Эфиры</span></button>
+<button class="rail-item" type="button" data-toast="Задания скоро появятся" title="Задания"><i data-lucide="list-checks"></i><span>Задания</span></button>
+</nav>
 </aside>
 <div class="mobile-menu-backdrop" id="mobileMenuBackdrop" hidden></div>
 <main class="main">
@@ -98,7 +122,7 @@
   <div class="playlist-toolbar"><span id="playlistModeLabel">ВСЕ ПЕСНИ</span><div class="playlist-filter-wrap"><button class="playlist-filter-button" id="playlistFilterToggle" type="button" aria-label="Выбрать список" aria-expanded="false"><i data-lucide="list-filter"></i></button><div class="playlist-filter-menu" id="playlistFilterMenu" hidden><button type="button" data-filter="all" class="chosen">Все песни</button><button type="button" data-filter="favourites">Только понравившиеся</button></div></div></div>
   <div class="playlist" id="playlist" aria-label="Список песен"></div>
 </section>
-<section class="description materials"><h2>КУРСЫ / ГАЙДЫ / УРОКИ</h2><div class="material-list"><article class="material-item"><span class="material-type">КУРС</span><div><b>Название курса</b><p>Описание и программа курса появятся здесь.</p></div><span class="material-status">Скоро</span></article><article class="material-item"><span class="material-type guide">ГАЙД</span><div><b>Полезный гайд</b><p>Краткое описание материала добавим позже.</p></div><span class="material-status">Скоро</span></article><article class="material-item"><span class="material-type lesson">УРОК</span><div><b>Название урока</b><p>Здесь будет ссылка на урок и его описание.</p></div><span class="material-status">Скоро</span></article></div></section>
+<section class="description materials" id="materials"><h2>КУРСЫ / ГАЙДЫ / УРОКИ</h2><div class="material-list"><article class="material-item"><span class="material-type">КУРС</span><div><b>Название курса</b><p>Описание и программа курса появятся здесь.</p></div><span class="material-status">Скоро</span></article><article class="material-item"><span class="material-type guide">ГАЙД</span><div><b>Полезный гайд</b><p>Краткое описание материала добавим позже.</p></div><span class="material-status">Скоро</span></article><article class="material-item"><span class="material-type lesson">УРОК</span><div><b>Название урока</b><p>Здесь будет ссылка на урок и его описание.</p></div><span class="material-status">Скоро</span></article></div></section>
 </section>
 <aside class="right">
 <section class="side-card"><h2>FAVOURITES</h2><div class="exercise-list" id="exerciseList"></div></section>
@@ -176,6 +200,18 @@ $('trackProgress').addEventListener('input',()=>{if(Number.isFinite(music.durati
 
 $('invite').addEventListener('click',()=>toast('Invite link copied (demo)'));
 document.querySelectorAll('[data-toast]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.toast)));
+const siteRail=$('siteRail'),railToggle=$('railToggle'),siteApp=document.querySelector('.app');
+railToggle.addEventListener('click',()=>{
+ const expanded=siteApp.classList.toggle('menu-expanded');
+ railToggle.setAttribute('aria-expanded',String(expanded));
+ railToggle.setAttribute('aria-label',expanded?'Свернуть меню':'Развернуть меню');
+ railToggle.querySelector('[data-lucide]').setAttribute('data-lucide',expanded?'chevrons-left':'chevrons-right');
+ if(window.lucide&&window.lucide.createIcons)window.lucide.createIcons();
+});
+document.querySelectorAll('.rail-item[href^="#"]').forEach(link=>link.addEventListener('click',()=>{
+ const target=document.querySelector(link.getAttribute('href'));if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+
 const mobileMenuToggle=$('mobileMenuToggle'),mobileRail=document.querySelector('.rail'),mobileMenuBackdrop=$('mobileMenuBackdrop');
 function closeMobileMenu(){mobileRail.classList.remove('mobile-open');mobileMenuBackdrop.hidden=true;mobileMenuToggle.setAttribute('aria-expanded','false');mobileMenuToggle.setAttribute('aria-label','Открыть меню');mobileMenuToggle.innerHTML='<i data-lucide="menu"></i>';if(window.lucide&&window.lucide.createIcons)window.lucide.createIcons();}
 mobileMenuToggle.addEventListener('click',()=>{const open=!mobileRail.classList.contains('mobile-open');if(open){mobileRail.classList.add('mobile-open');mobileMenuBackdrop.hidden=false;mobileMenuToggle.setAttribute('aria-expanded','true');mobileMenuToggle.setAttribute('aria-label','Закрыть меню');mobileMenuToggle.innerHTML='<i data-lucide="x"></i>';if(window.lucide&&window.lucide.createIcons)window.lucide.createIcons();}else closeMobileMenu();});
