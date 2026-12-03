@@ -42,6 +42,31 @@
  .music-widget .audio-player{padding:16px}
  .music-widget .playlist{max-height:240px}
 }
+
+/* Compact viewport fallback, including mobile browsers requesting desktop layout */
+@media(max-width:1000px){
+ body{padding:0;background:var(--canvas)}
+ .app{display:block;width:100%;max-width:none;min-height:100vh;border-radius:0}
+ .mobile-menu-toggle{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border:0;border-radius:10px;background:#f5f6f9;color:#252733}
+ .rail{display:flex;position:fixed;z-index:60;left:0;top:0;bottom:0;width:76px;height:100dvh;padding:24px 0;gap:14px;box-shadow:8px 0 28px #20263318;transform:translateX(-110%);transition:transform .22s ease}
+ .rail.mobile-open{transform:translateX(0)}
+ .rail .logo{margin-bottom:34px}
+ .mobile-menu-backdrop{display:block;position:fixed;z-index:59;inset:0;background:#17192366}
+ .mobile-menu-backdrop[hidden]{display:none}
+ .top{height:auto;min-height:72px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+ .days{gap:12px;margin-bottom:0;min-width:0;flex:1}
+ .day{font-size:12px;gap:5px}
+ .day i{width:17px;height:17px}
+ .wallet-balance{flex:0 0 auto;min-width:0;padding:9px 10px;gap:6px;font-size:16px}
+ .layout{display:flex;flex-direction:column;width:100%;padding:16px;gap:16px}
+ .left,.right{width:100%;min-width:0}
+ .right{display:flex;flex-direction:column;gap:16px}
+ .materials{margin-bottom:0}
+ .music-widget{width:100%;max-width:none}
+ .music-widget .exercise-hero{width:100%;height:auto;aspect-ratio:1.42;min-height:210px;max-height:none}
+ .music-widget .audio-player{padding:16px}
+ .music-widget .playlist{max-height:240px}
+}
 </style>
 </head>
 <body>
