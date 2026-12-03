@@ -76,12 +76,17 @@
 @media(min-width:1249px){
  .app.menu-expanded{grid-template-columns:260px minmax(0,1fr)}
 }
+
+/* The logo itself is the menu toggle; no chevron indicators */
+.rail-toggle{justify-content:center;padding-left:0;padding-right:0}
+.menu-expanded .rail-toggle{justify-content:flex-start;padding-left:20px;padding-right:20px}
+.rail-toggle>i{display:none!important}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="rail" id="siteRail">
-<button class="rail-toggle" id="railToggle" type="button" aria-label="Развернуть меню" aria-expanded="false"><span class="logo">ϟ</span><i data-lucide="chevrons-right"></i></button>
+<button class="rail-toggle" id="railToggle" type="button" aria-label="Развернуть меню" aria-expanded="false"><span class="logo">ϟ</span></button>
 <nav class="rail-nav" aria-label="Основное меню">
 <a class="rail-item" href="calendar.html" title="Календарь"><i data-lucide="calendar-days"></i><span>Календарь</span></a>
 <a class="rail-item" href="#materials" title="Курсы / гайды / уроки"><i data-lucide="book-open"></i><span>Курсы / гайды / уроки</span></a>
@@ -204,7 +209,6 @@ railToggle.addEventListener('click',()=>{
  const expanded=siteApp.classList.toggle('menu-expanded');
  railToggle.setAttribute('aria-expanded',String(expanded));
  railToggle.setAttribute('aria-label',expanded?'Свернуть меню':'Развернуть меню');
- railToggle.querySelector('[data-lucide]').setAttribute('data-lucide',expanded?'chevrons-left':'chevrons-right');
  if(window.lucide&&window.lucide.createIcons)window.lucide.createIcons();
 });
 document.querySelectorAll('.rail-item[href^="#"]').forEach(link=>link.addEventListener('click',()=>{
