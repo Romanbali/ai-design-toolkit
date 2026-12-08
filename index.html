@@ -136,6 +136,19 @@
 .meditation-soon{font-size:7px;color:#a29aa8;background:#f0edf2;padding:4px 6px;border-radius:20px}
 .meditation-note{text-align:center;font-size:7px;color:#a29aa8;margin-top:10px}
 @media(max-width:720px){.meditation-hub{margin-top:10px;padding:14px 11px}.meditation-heading h2{font-size:11px}.meditation-item{grid-template-columns:25px minmax(0,1fr) auto;gap:6px;padding:7px 6px}.meditation-play{width:25px;height:25px}.meditation-item b{font-size:8px}.meditation-item small{font-size:6px}}
+
+/* Visual placeholder cards for courses, guides and lessons */
+.material-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.material-item.material-visual{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;min-width:0;background:#fff;border:1px solid #f0edf3;border-radius:16px}
+.material-visual>img{display:block;width:100%;height:112px;object-fit:cover}
+.material-card-copy{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px;min-width:0}
+.material-card-copy .material-type{font-size:8px;line-height:1;padding:5px 7px;border-radius:20px;background:#fff2d6;color:#a78035}
+.material-card-copy .material-type.guide{background:#eee8fa;color:#8870ad}
+.material-card-copy .material-type.lesson{background:#e5f4ed;color:#57977b}
+.material-card-copy b{font-size:11px;line-height:1.3}
+.material-card-copy p{font-size:9px;line-height:1.4;margin:0;color:#92909a}
+.material-card-copy .material-status{margin-top:2px;font-size:8px}
+@media(max-width:720px){.material-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.material-visual>img{height:90px}.material-card-copy{padding:8px}.material-card-copy b{font-size:10px}.material-card-copy p{font-size:8px}}
 </style>
 </head>
 <body>
@@ -181,7 +194,11 @@
   <div class="playlist-toolbar"><span id="playlistModeLabel">ВСЕ ПЕСНИ</span><div class="playlist-filter-wrap"><button class="playlist-filter-button" id="playlistFilterToggle" type="button" aria-label="Выбрать список" aria-expanded="false"><i data-lucide="list-filter"></i></button><div class="playlist-filter-menu" id="playlistFilterMenu" hidden><button type="button" data-filter="all" class="chosen">Все песни</button><button type="button" data-filter="favourites">Только понравившиеся</button></div></div></div>
   <div class="playlist" id="playlist" aria-label="Список песен"></div>
 </section>
-<section class="description materials" id="materials"><h2>КУРСЫ / ГАЙДЫ / УРОКИ</h2><div class="material-list"><article class="material-item"><span class="material-type">КУРС</span><div><b>Название курса</b><p>Описание и программа курса появятся здесь.</p></div><span class="material-status">Скоро</span></article><article class="material-item"><span class="material-type guide">ГАЙД</span><div><b>Полезный гайд</b><p>Краткое описание материала добавим позже.</p></div><span class="material-status">Скоро</span></article><article class="material-item"><span class="material-type lesson">УРОК</span><div><b>Название урока</b><p>Здесь будет ссылка на урок и его описание.</p></div><span class="material-status">Скоро</span></article></div></section>
+<section class="description materials" id="materials"><h2>КУРСЫ / ГАЙДЫ / УРОКИ</h2><div class="material-list material-cards">
+<article class="material-item material-visual"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85" alt="Автор и личный бренд" loading="lazy"><div class="material-card-copy"><span class="material-type">КУРС</span><b>Reels с нуля</b><p>Научись снимать короткие видео, которые привлекают внимание.</p><span class="material-status">Скоро</span></div></article>
+<article class="material-item material-visual"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Создание контента на смартфоне" loading="lazy"><div class="material-card-copy"><span class="material-type guide">ГАЙД</span><b>Контент и жизнь в балансе</b><p>Как вести блог, не забывая о себе, близких и своих целях.</p><span class="material-status">Скоро</span></div></article>
+<article class="material-item material-visual"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85" alt="Рабочее место для планирования контента" loading="lazy"><div class="material-card-copy"><span class="material-type lesson">УРОК</span><b>Стратегия роста в Instagram</b><p>Простой план публикаций и первые шаги к развитию блога.</p><span class="material-status">Скоро</span></div></article>
+</div></section>
 </section>
 <aside class="right">
 <section class="side-card"><h2>FAVOURITES</h2><div class="exercise-list" id="exerciseList"></div></section>
