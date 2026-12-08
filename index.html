@@ -117,6 +117,25 @@
  .task-copy small{font-size:6px}
  .task-card>strong{font-size:8px}
 }
+
+/* Meditation collection below the creator tasks card */
+.meditation-hub{margin-top:14px;padding:18px 16px;background:#fff;border:1px solid #f0edf3;border-radius:22px;overflow:hidden}
+.meditation-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:13px}
+.meditation-heading>div>span{font-size:7px;letter-spacing:.13em;font-weight:700;color:#9b8da8}
+.meditation-heading h2{font-size:13px;margin:6px 0 4px;color:#302b38}
+.meditation-heading p{font-size:8px;color:#96909d;margin:0;line-height:1.4}
+.meditation-heading>i{width:28px;height:28px;padding:6px;box-sizing:border-box;border-radius:9px;background:#f2eafa;color:#9278ad}
+.meditation-list{display:grid;gap:7px}
+.meditation-item{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 7px;background:#faf8fc;border-radius:12px}
+.meditation-play{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#fff0dc;color:#d99b51}
+.meditation-play svg{width:15px;height:15px}
+.meditation-play.purple{background:#eee7f8;color:#9278ad}
+.meditation-play.peach{background:#fcebe7;color:#d98b79}
+.meditation-item b{display:block;font-size:9px;color:#302d38}
+.meditation-item small{display:block;margin-top:3px;font-size:7px;color:#96909d}
+.meditation-soon{font-size:7px;color:#a29aa8;background:#f0edf2;padding:4px 6px;border-radius:20px}
+.meditation-note{text-align:center;font-size:7px;color:#a29aa8;margin-top:10px}
+@media(max-width:720px){.meditation-hub{margin-top:10px;padding:14px 11px}.meditation-heading h2{font-size:11px}.meditation-item{grid-template-columns:25px minmax(0,1fr) auto;gap:6px;padding:7px 6px}.meditation-play{width:25px;height:25px}.meditation-item b{font-size:8px}.meditation-item small{font-size:6px}}
 </style>
 </head>
 <body>
@@ -178,6 +197,15 @@
  <article class="task-card"><span class="task-icon mint"><i data-lucide="chart-no-axes-combined"></i></span><div class="task-copy"><b>Разбор трёх Reels</b><small>Поделись результатами и выводами по своим роликам</small></div><strong>+500 ₽</strong></article>
 </div>
 <div class="task-foot">Примеры заданий и вознаграждений · шаблон</div>
+</section>
+<section class="meditation-hub">
+ <div class="meditation-heading"><div><span>ЗАБОТА О СЕБЕ</span><h2>МЕДИТАЦИИ</h2><p>Восстанови фокус и внутренний баланс</p></div><i data-lucide="brain"></i></div>
+ <div class="meditation-list">
+  <article class="meditation-item"><span class="meditation-play"><i data-lucide="sunrise"></i></span><div><b>Утренний настрой</b><small>5 минут · Энергия на день</small></div><span class="meditation-soon">Скоро</span></article>
+  <article class="meditation-item"><span class="meditation-play purple"><i data-lucide="wind"></i></span><div><b>Перезагрузка</b><small>10 минут · Снять напряжение</small></div><span class="meditation-soon">Скоро</span></article>
+  <article class="meditation-item"><span class="meditation-play peach"><i data-lucide="moon"></i></span><div><b>Спокойный сон</b><small>8 минут · Расслабление</small></div><span class="meditation-soon">Скоро</span></article>
+ </div>
+ <div class="meditation-note">Подборка медитаций · шаблон</div>
 </section>
 </aside>
 </div>
