@@ -81,6 +81,42 @@
 .rail-toggle{justify-content:center;padding-left:0;padding-right:0}
 .menu-expanded .rail-toggle{justify-content:flex-start;padding-left:20px;padding-right:20px}
 .rail-toggle>i{display:none!important}
+
+/* Instagram creator club task and rewards widget */
+.task-hub{padding:22px 20px;min-height:0;background:var(--lav);border-radius:24px;overflow:hidden}
+.task-hub-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.task-kicker{font-size:8px;letter-spacing:.12em;color:#8e819b;font-weight:700}
+.task-hub-head h2{font-size:14px;line-height:1.2;margin:7px 0 5px;color:#292532}
+.task-hub-head p{font-size:9px;line-height:1.45;color:#8e819b;margin:0;max-width:210px}
+.task-coin{width:34px;height:34px;border-radius:50%;background:#fff9;display:grid;place-items:center;color:var(--orange);flex:0 0 34px}
+.task-coin svg{width:17px}
+.earnings-row{margin:15px 0 12px;padding:11px 13px;border-radius:14px;background:#fff8;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.earnings-row small{display:block;font-size:7px;letter-spacing:.08em;color:#8e819b}
+.earnings-row strong{display:block;font-size:21px;line-height:1.2;margin-top:3px;color:#292532}
+.earnings-note{font-size:7px;letter-spacing:.07em;color:#8e819b;text-align:right}
+.task-list{display:grid;gap:8px}
+.task-card{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 8px;border-radius:13px;background:#fff}
+.task-icon{width:29px;height:29px;border-radius:9px;background:#fff2df;color:#d89a43;display:grid;place-items:center}
+.task-icon svg{width:15px;height:15px}
+.task-icon.lilac{background:#f0e8fb;color:#9173bb}
+.task-icon.mint{background:#e5f4ed;color:#5caa88}
+.task-copy{min-width:0}
+.task-copy b{display:block;font-size:9px;line-height:1.3;color:#302d38}
+.task-copy small{display:block;margin-top:3px;font-size:7px;line-height:1.35;color:#96909d}
+.task-card>strong{font-size:9px;white-space:nowrap;color:#df7045}
+.task-foot{margin-top:10px;text-align:center;font-size:7px;color:#8e819b}
+@media(max-width:720px){
+ .task-hub{padding:16px 12px}
+ .task-hub-head h2{font-size:11px}
+ .task-hub-head p{font-size:8px}
+ .earnings-row{margin:10px 0;padding:9px}
+ .earnings-row strong{font-size:17px}
+ .task-card{grid-template-columns:25px minmax(0,1fr) auto;gap:6px;padding:7px 6px}
+ .task-icon{width:25px;height:25px}
+ .task-copy b{font-size:8px}
+ .task-copy small{font-size:6px}
+ .task-card>strong{font-size:8px}
+}
 </style>
 </head>
 <body>
@@ -130,10 +166,18 @@
 </section>
 <aside class="right">
 <section class="side-card"><h2>FAVOURITES</h2><div class="exercise-list" id="exerciseList"></div></section>
-<section class="profile-card">
-<div class="profile-top"><div class="level"><span class="level-badge">🐣</span><span><b>BEGINNER</b><small>YOUR LEVEL</small></span></div><div class="points">♟<br>1021<small>POINTS</small></div></div>
-<div class="friends-title">MY FRIENDS</div>
-<div class="friends"><span class="friend">👩🏻</span><span class="friend">👩🏼</span><span class="friend">👩🏽</span><span class="friend">👩🏻‍🦰</span><span class="more">+10</span><button class="invite" id="invite" aria-label="Invite friends"><i data-lucide="gift"></i></button></div>
+<section class="profile-card task-hub">
+<div class="task-hub-head">
+ <div><span class="task-kicker">ЛИГА СИЛЬНЫХ ЛЮДЕЙ</span><h2>ЗАДАНИЯ И НАГРАДЫ</h2><p>Создавай Reels, делись опытом и получай вознаграждение</p></div>
+ <span class="task-coin"><i data-lucide="wallet"></i></span>
+</div>
+<div class="earnings-row"><div><small>ЗАРАБОТАНО В КЛУБЕ</small><strong>1 250 ₽</strong></div><span class="earnings-note">ДЕМО-БАЛАНС</span></div>
+<div class="task-list">
+ <article class="task-card"><span class="task-icon"><i data-lucide="clapperboard"></i></span><div class="task-copy"><b>Опубликуй Reels</b><small>Сними короткое видео о своём опыте и отметь клуб</small></div><strong>+300 ₽</strong></article>
+ <article class="task-card"><span class="task-icon lilac"><i data-lucide="heart-handshake"></i></span><div class="task-copy"><b>Личная история</b><small>Покажи, как знания из обучения помогают в жизни</small></div><strong>+450 ₽</strong></article>
+ <article class="task-card"><span class="task-icon mint"><i data-lucide="chart-no-axes-combined"></i></span><div class="task-copy"><b>Разбор трёх Reels</b><small>Поделись результатами и выводами по своим роликам</small></div><strong>+500 ₽</strong></article>
+</div>
+<div class="task-foot">Примеры заданий и вознаграждений · шаблон</div>
 </section>
 </aside>
 </div>
