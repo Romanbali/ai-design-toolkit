@@ -232,7 +232,7 @@ let favouriteTracks=new Set([0]);
 function renderFavourites(){
  const list=$('exerciseList');
  const ids=[...favouriteTracks];
- if(!ids.length){list.innerHTML='<p class="empty-favourites">Пока нет любимых песен. Нажми на сердечко у песни, чтобы добавить её сюда.</p>';return;}
+ if(!ids.length){list.innerHTML='<p class="empty-favourites">Здесь будет твой избранный контент. Нажимай на сердечко рядом с тем, что понравилось, чтобы сохранить это сюда.</p>';return;}
  list.innerHTML=ids.map(i=>{const t=playlist[i];return '<button class="exercise '+(i===trackIndex?'selected':'')+'" data-song="'+i+'"><img class="thumb" src="'+t.image+'" alt="" loading="lazy"><span class="exercise-copy"><b>'+t.title+'</b><small>'+t.artist+'</small></span><span class="state">♥</span></button>'}).join('');
  if(window.lucide&&window.lucide.createIcons)window.lucide.createIcons();
  list.querySelectorAll('[data-song]').forEach(b=>b.addEventListener('click',()=>selectTrack(Number(b.dataset.song))));
